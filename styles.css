@@ -148,7 +148,7 @@ code, kbd { font-family: var(--mono); }
 /* 日文的栏目名最长，按默认间距宽屏上也放不下最后一项。 */
 :lang(ja) .nav-links { column-gap: clamp(14px, 1.4vw, 18px); }
 .nav-links a:hover, .nav-links a.is-current { color: var(--text); }
-.nav-cta { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+.nav-cta { margin-inline-start: auto; display: flex; gap: 10px; align-items: center; }
 @media (min-width: 900px) { .nav-links { display: flex; } }
 
 .theme-toggle {
@@ -173,8 +173,10 @@ code, kbd { font-family: var(--mono); }
 .lang-switch.is-open .lang-btn { background: var(--surface-3); }
 .lang-btn svg { width: 18px; height: 18px; }
 .lang-menu {
-  position: absolute; top: calc(100% + 8px); right: 0; z-index: 1; min-width: 172px;
+  position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 1; min-width: 172px;
   margin: 0; padding: 6px; list-style: none; border-radius: 12px;
+  /* 18 种语言：宽屏两列（先竖着排满一列），窄屏一列、超出屏幕高度时菜单里滚动。 */
+  max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain;
   background: var(--card);
   box-shadow: 0 0 0 0.5px var(--line-hi), 0 2px 6px rgba(20, 26, 60, 0.06), 0 14px 36px -6px rgba(20, 26, 60, 0.2);
   opacity: 0; visibility: hidden; transform: translateY(-4px) scale(.98); transform-origin: top right;
@@ -199,6 +201,12 @@ code, kbd { font-family: var(--mono); }
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 @media (pointer: coarse) { .lang-menu a { height: 44px; font-size: 15px; } }
+@media (min-width: 640px) and (min-height: 520px) {
+  .lang-menu { display: grid; grid-template-rows: repeat(9, auto); grid-auto-flow: column; column-gap: 4px; }
+}
+[dir="rtl"] .lang-menu { transform-origin: top left; }
+/* 从右往左的语言页里，命令、代码与终端演示照旧从左往右排。 */
+[dir="rtl"] .code, [dir="rtl"] code, [dir="rtl"] kbd { direction: ltr; text-align: left; unicode-bidi: isolate; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -229,6 +237,7 @@ code, kbd { font-family: var(--mono); }
 .eyebrow:hover { color: var(--text); }
 .eyebrow .arrow { display: inline-block; transition: transform .25s var(--ease); }
 .eyebrow:hover .arrow { transform: translateX(3px); }
+[dir="rtl"] .eyebrow:hover .arrow { transform: translateX(-3px); }
 h1 {
   margin: 26px 0 0;
   font-size: clamp(36px, 5.6vw, 60px);
@@ -282,7 +291,7 @@ h2 {
 .split { display: grid; gap: 48px; align-items: center; margin-top: 56px; }
 @media (min-width: 980px) { .split { grid-template-columns: 1fr 1.25fr; gap: 72px; } .split.flip > :first-child { order: 2; } }
 .points { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 22px; }
-.points li { padding-left: 14px; border-left: 2px solid var(--line-hi); }
+.points li { padding-inline-start: 14px; border-inline-start: 2px solid var(--line-hi); }
 .points .ic {
   width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center;
   background: var(--ic-blue-bg); color: var(--blue-hi);
@@ -378,8 +387,8 @@ h2 {
 .feature-group { padding: 22px 22px 24px; border-radius: var(--radius); background: var(--card); box-shadow: var(--card-shadow); min-width: 0; }
 .feature-group h3 { margin: 0 0 12px; font-size: 16px; font-weight: 650; }
 .feature-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.feature-group li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.55; color: var(--muted); }
-.feature-group li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--blue-hi); opacity: .7; }
+.feature-group li { position: relative; padding-inline-start: 16px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.feature-group li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--blue-hi); opacity: .7; }
 
 /* ---------- 隐私 ---------- */
 .trust { display: grid; gap: 16px; margin-top: 56px; }
@@ -400,7 +409,7 @@ h2 {
 }
 .download > img { width: 96px; height: 96px; margin: 0 auto; }
 .download h2 { margin-top: 28px; }
-.platforms { display: grid; gap: 14px; max-width: 760px; margin: 44px auto 0; text-align: left; }
+.platforms { display: grid; gap: 14px; max-width: 760px; margin: 44px auto 0; text-align: start; }
 @media (min-width: 720px) { .platforms { grid-template-columns: 1fr 1fr; } }
 .platform { padding: 22px; border-radius: 12px; background: var(--card); box-shadow: var(--card-shadow); }
 .platform h3 { margin: 0; font-size: 18px; }
@@ -414,13 +423,13 @@ h2 {
 .release { padding: 24px 26px; border-radius: var(--radius); background: var(--card); box-shadow: var(--card-shadow); min-width: 0; }
 .release header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .release header b { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.release time { margin-left: auto; font: 13px var(--mono); color: var(--faint); }
+.release time { margin-inline-start: auto; font: 13px var(--mono); color: var(--faint); }
 .plat { padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 500; }
 .plat.mac { color: var(--blue-hi); background: var(--ic-blue-bg); }
 .plat.ios { color: var(--violet-text); background: var(--violet-bg); }
 .release .note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
 .release h4 { margin: 16px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
-.release ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.release ul { margin: 0; padding-inline-start: 1.1em; display: grid; gap: 6px; }
 .release li { font-size: 14.5px; line-height: 1.6; color: var(--text-2); }
 .release li::marker { color: var(--faint); }
 .release code { font-size: .9em; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); }
@@ -445,7 +454,7 @@ h2 {
 /* ---------- 页脚 ---------- */
 footer { margin-top: 140px; padding: 48px 0 60px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; }
-footer nav { display: flex; flex-wrap: wrap; gap: 22px; margin-left: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 22px; margin-inline-start: auto; }
 footer a:hover { color: var(--text); }
 footer .beian { color: var(--faint); }
 
@@ -467,11 +476,11 @@ footer .beian { color: var(--faint); }
 .phone img { width: 100%; height: auto; display: block; }
 /* 往右探出窗口 3%，但离视口右缘至少留 16px（.hero 横向会裁，探过头机身被切）；往下探出 5%。
    宽度下限保证高度过 200px。 */
-.stage .phone { position: absolute; right: max(-3%, calc((100% - 100vw) / 2 + 16px)); bottom: -5%; width: max(39%, 290px); }
+.stage .phone { position: absolute; inset-inline-end: max(-3%, calc((100% - 100vw) / 2 + 16px)); bottom: -5%; width: max(39%, 290px); }
 /* 窄屏：叠在窗口角上的话机身只有一百多像素高，看不清也不合准则。改成排在窗口下面、压住窗口底边一点，
    宽度保证机身高度过 200px（宽高比 3093:2247，280px 宽 ≈ 203px 高）。 */
 @media (max-width: 720px) {
-  .stage .phone { position: relative; right: auto; bottom: auto; width: max(86%, 280px); margin: -7% 0 0 auto; }
+  .stage .phone { position: relative; inset-inline-end: auto; bottom: auto; width: max(86%, 280px); margin: -7% 0 0; margin-inline-start: auto; }
 }
 /* 「iPhone 与 iPad」：三台叠成一组——iPad Pro 13 英寸横握在后，iPhone Duo（展开横握）压在它左下角，iPhone 18 Pro 压在右下角。
    宽度按机身的真实宽度定（机模图的像素 ÷ 屏幕像素密度：iPad 3000px ÷ 264 ≈ 11.36 英寸，Duo 3093 ÷ 460 ≈ 6.72，
@@ -496,7 +505,7 @@ footer .beian { color: var(--faint); }
   .lineup-devices { display: block; position: relative; width: min(100%, 620px); padding-bottom: 5%; }
   .lineup .ipad { margin-bottom: 0; }
   .lineup .duo { position: relative; width: max(59.2%, 276px); margin-top: -22%; }
-  .lineup .iphone { position: absolute; right: 0; bottom: 0; width: max(25.8%, 100px); z-index: 2; }
+  .lineup .iphone { position: absolute; inset-inline-end: 0; bottom: 0; width: max(25.8%, 100px); z-index: 2; }
 }
 .points.cols { margin-top: 56px; gap: 26px 40px; }
 @media (min-width: 720px) { .points.cols { grid-template-columns: repeat(2, 1fr); } }

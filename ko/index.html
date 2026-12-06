@@ -19,6 +19,19 @@
   <link rel="alternate" hreflang="zh-Hant" href="https://uterm.uozi.com/zh-hant/">
   <link rel="alternate" hreflang="ja" href="https://uterm.uozi.com/ja/">
   <link rel="alternate" hreflang="ko" href="https://uterm.uozi.com/ko/">
+  <link rel="alternate" hreflang="ar" href="https://uterm.uozi.com/ar/">
+  <link rel="alternate" hreflang="de" href="https://uterm.uozi.com/de/">
+  <link rel="alternate" hreflang="fr" href="https://uterm.uozi.com/fr/">
+  <link rel="alternate" hreflang="es" href="https://uterm.uozi.com/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://uterm.uozi.com/pt-br/">
+  <link rel="alternate" hreflang="it" href="https://uterm.uozi.com/it/">
+  <link rel="alternate" hreflang="ru" href="https://uterm.uozi.com/ru/">
+  <link rel="alternate" hreflang="uk" href="https://uterm.uozi.com/uk/">
+  <link rel="alternate" hreflang="pl" href="https://uterm.uozi.com/pl/">
+  <link rel="alternate" hreflang="nl" href="https://uterm.uozi.com/nl/">
+  <link rel="alternate" hreflang="sv" href="https://uterm.uozi.com/sv/">
+  <link rel="alternate" hreflang="tr" href="https://uterm.uozi.com/tr/">
+  <link rel="alternate" hreflang="vi" href="https://uterm.uozi.com/vi/">
   <link rel="alternate" hreflang="x-default" href="https://uterm.uozi.com/en/">
   <script>
     // 第一次打开中文首页、浏览器又不是简体中文时，跳到对应语言；用户在页脚选过语言就照用户的。
@@ -27,16 +40,17 @@
       var saved = null;
       try { saved = localStorage.getItem("uterm-lang"); } catch (e) {}
       if (saved === "zh") return;
+      var PAGES = ["en", "ja", "ko", "ar", "de", "fr", "es", "it", "ru", "uk", "pl", "nl", "sv", "tr", "vi"];
       var pick = saved;
       if (!pick) {
         var langs = navigator.languages || [navigator.language || ""];
         for (var i = 0; i < langs.length && !pick; i++) {
           var l = String(langs[i]).toLowerCase();
+          var base = l.split("-")[0];
           if (/^zh-(hant|tw|hk|mo)/.test(l)) pick = "zh-hant";
-          else if (/^zh/.test(l)) pick = "zh";
-          else if (/^ja/.test(l)) pick = "ja";
-          else if (/^ko/.test(l)) pick = "ko";
-          else if (/^en/.test(l)) pick = "en";
+          else if (base === "zh") pick = "zh";
+          else if (base === "pt") pick = "pt-br";
+          else if (PAGES.indexOf(base) >= 0) pick = base;
         }
         if (!pick) pick = "en";
       }
@@ -51,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=32">
+  <link rel="stylesheet" href="../styles.css?v=33">
 </head>
 <body>
 
@@ -91,6 +105,19 @@
           <li><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a></li>
           <li><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li>
           <li><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko" aria-current="true">한국어</a></li>
+          <li><a href="../ar/" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li>
+          <li><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li>
+          <li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li>
+          <li><a href="../es/" lang="es" hreflang="es" data-lang="es">Español</a></li>
+          <li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li>
+          <li><a href="../it/" lang="it" hreflang="it" data-lang="it">Italiano</a></li>
+          <li><a href="../ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li>
+          <li><a href="../uk/" lang="uk" hreflang="uk" data-lang="uk">Українська</a></li>
+          <li><a href="../pl/" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li>
+          <li><a href="../nl/" lang="nl" hreflang="nl" data-lang="nl">Nederlands</a></li>
+          <li><a href="../sv/" lang="sv" hreflang="sv" data-lang="sv">Svenska</a></li>
+          <li><a href="../tr/" lang="tr" hreflang="tr" data-lang="tr">Türkçe</a></li>
+          <li><a href="../vi/" lang="vi" hreflang="vi" data-lang="vi">Tiếng Việt</a></li>
         </ul>
       </div>
       <a class="btn btn-primary btn-sm" href="#download">다운로드</a>
@@ -112,7 +139,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.37-3.68ZM14.1 6.03c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27Z"/></svg>
             macOS용 다운로드
           </a>
-          <a class="btn btn-ghost" href="https://apps.apple.com/app/id6772396745">iPhone 및 iPad용</a>
+          <a class="btn btn-ghost" href="https://apps.apple.com/kr/app/id6772396745">iPhone 및 iPad용</a>
         </div>
         <p class="hero-meta">macOS 26 이상(Apple 실리콘) · iOS / iPadOS 18 이상 · AGPL-3.0</p>
       </div>
@@ -411,13 +438,13 @@
         <div class="platforms">
           <div class="platform">
             <h3>macOS</h3>
-            <p>macOS 26 이상, Apple 실리콘이 필요합니다. DMG는 약 25MB이며 앱 내 업데이트를 지원합니다.</p>
+            <p>macOS 26 이상, Apple 실리콘이 필요합니다. DMG는 약 22MB이며 앱 내 업데이트를 지원합니다.</p>
             <a class="btn btn-primary" href="https://github.com/uozi-tech/uTerm/releases/latest">DMG 다운로드</a>
           </div>
           <div class="platform">
             <h3>iPhone과 iPad</h3>
             <p>iOS / iPadOS 18 이상이 필요하며 App Store에서 받을 수 있습니다. Dynamic Island와 ‘떠난 뒤에도 계속 실행’은 더 최신 시스템이 필요합니다. 호스트 연결 등의 기능은 uTerm Pro 구독이 필요하며, 구독하지 않아도 체험 호스트로 먼저 써 볼 수 있습니다.</p>
-            <a class="btn btn-ghost" href="https://apps.apple.com/app/id6772396745">App Store에서 받기</a>
+            <a class="btn btn-ghost" href="https://apps.apple.com/kr/app/id6772396745">App Store에서 받기</a>
           </div>
         </div>
       </div>
@@ -429,7 +456,7 @@
     <div class="wrap">
       <div class="head reveal"><h2>자주 묻는 질문</h2></div>
       <div class="faq reveal">
-        <details><summary>iPhone 및 iPad용은 어떻게 설치하나요?</summary><p>iPhone이나 iPad에서 <a href="https://apps.apple.com/app/id6772396745" target="_blank" rel="noopener">App Store 페이지</a>를 열거나 App Store에서 uTerm을 검색해 설치하세요. 정식 출시 전 빌드를 먼저 써 보려면 <a href="https://testflight.apple.com/join/Ep8bfaZT" target="_blank" rel="noopener">TestFlight 공개 베타</a>에 참여하면 됩니다.</p></details>
+        <details><summary>iPhone 및 iPad용은 어떻게 설치하나요?</summary><p>iPhone이나 iPad에서 <a href="https://apps.apple.com/kr/app/id6772396745" target="_blank" rel="noopener">App Store 페이지</a>를 열거나 App Store에서 uTerm을 검색해 설치하세요. 정식 출시 전 빌드를 먼저 써 보려면 <a href="https://testflight.apple.com/join/Ep8bfaZT" target="_blank" rel="noopener">TestFlight 공개 베타</a>에 참여하면 됩니다.</p></details>
         <details><summary>uTerm은 유료인가요?</summary><p>Mac 버전은 구독이 필요하지 않습니다. iPhone 및 iPad 버전에서는 호스트 연결, 원격 파일 열기, Mac 원격 제어, 빠른 명령 실행에 uTerm Pro 구독이 필요합니다. 월간 또는 연간으로 구독할 수 있고, 연간 요금제는 첫 1주가 무료이며, 가격은 앱에 표시된 금액을 확인하세요. 호스트 목록 보기, 설정 변경, 체험용 호스트 사용에는 구독이 필요하지 않습니다. TestFlight 빌드의 구독은 Apple 샌드박스 환경에서 처리되어 실제로 결제되지 않습니다.</p></details>
         <details><summary>Termius 같은 도구와 무엇이 다른가요?</summary><p>uTerm은 계정이 필요 없고, 데이터는 사용자 자신의 iCloud로 동기화되어 타사 서버를 거치지 않습니다. Mac과 iOS용 네이티브 앱이며, 명령을 실행할 수 있는 AI 도우미가 내장되어 있고, 휴대폰으로 Mac의 터미널과 화면을 원격 제어할 수 있습니다.</p></details>
         <details><summary>Windows나 Linux를 지원하나요?</summary><p>현재는 macOS(Apple 실리콘)와 iOS / iPadOS만 지원합니다. 서버 쪽에는 요구 사항이 없으며, SSH로 로그인할 수 있는 호스트라면 어디든 연결할 수 있습니다.</p></details>

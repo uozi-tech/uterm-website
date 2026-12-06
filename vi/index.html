@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="vi" data-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>uTerm: Terminal SSH cho Mac và iPhone</title>
+  <meta name="description" content="uTerm là terminal SSH cho macOS và iOS / iPadOS, tích hợp SFTP, chuyển tiếp cổng, quản lý khóa, chạy song song trên nhiều máy chủ và trợ lý AI. Bạn còn có thể điều khiển Mac từ iPhone. Mã nguồn mở, không cần đăng ký.">
+  <meta name="theme-color" content="#fbfbfd">
+  <script>
+    // 默认日间；用户切过就记住。放在 head 里，首帧就是对的主题，不闪。
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("uterm-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
+    })();
+  </script>
+  <link rel="alternate" hreflang="zh-Hans" href="https://uterm.uozi.com/">
+  <link rel="alternate" hreflang="en" href="https://uterm.uozi.com/en/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://uterm.uozi.com/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://uterm.uozi.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://uterm.uozi.com/ko/">
+  <link rel="alternate" hreflang="ar" href="https://uterm.uozi.com/ar/">
+  <link rel="alternate" hreflang="de" href="https://uterm.uozi.com/de/">
+  <link rel="alternate" hreflang="fr" href="https://uterm.uozi.com/fr/">
+  <link rel="alternate" hreflang="es" href="https://uterm.uozi.com/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://uterm.uozi.com/pt-br/">
+  <link rel="alternate" hreflang="it" href="https://uterm.uozi.com/it/">
+  <link rel="alternate" hreflang="ru" href="https://uterm.uozi.com/ru/">
+  <link rel="alternate" hreflang="uk" href="https://uterm.uozi.com/uk/">
+  <link rel="alternate" hreflang="pl" href="https://uterm.uozi.com/pl/">
+  <link rel="alternate" hreflang="nl" href="https://uterm.uozi.com/nl/">
+  <link rel="alternate" hreflang="sv" href="https://uterm.uozi.com/sv/">
+  <link rel="alternate" hreflang="tr" href="https://uterm.uozi.com/tr/">
+  <link rel="alternate" hreflang="vi" href="https://uterm.uozi.com/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://uterm.uozi.com/en/">
+  <script>
+    // 第一次打开中文首页、浏览器又不是简体中文时，跳到对应语言；用户在页脚选过语言就照用户的。
+    (function () {
+      if (document.documentElement.lang !== "zh-CN") return;
+      var saved = null;
+      try { saved = localStorage.getItem("uterm-lang"); } catch (e) {}
+      if (saved === "zh") return;
+      var PAGES = ["en", "ja", "ko", "ar", "de", "fr", "es", "it", "ru", "uk", "pl", "nl", "sv", "tr", "vi"];
+      var pick = saved;
+      if (!pick) {
+        var langs = navigator.languages || [navigator.language || ""];
+        for (var i = 0; i < langs.length && !pick; i++) {
+          var l = String(langs[i]).toLowerCase();
+          var base = l.split("-")[0];
+          if (/^zh-(hant|tw|hk|mo)/.test(l)) pick = "zh-hant";
+          else if (base === "zh") pick = "zh";
+          else if (base === "pt") pick = "pt-br";
+          else if (PAGES.indexOf(base) >= 0) pick = base;
+        }
+        if (!pick) pick = "en";
+      }
+      if (pick !== "zh") location.replace(pick + "/" + location.hash);
+    })();
+  </script>
+  <meta property="og:title" content="uTerm: Terminal SSH cho Mac và iPhone">
+  <meta property="og:description" content="Terminal SSH, SFTP, chuyển tiếp cổng, chạy song song trên nhiều máy chủ, trợ lý AI và điều khiển Mac từ xa bằng iPhone.">
+  <meta property="og:image" content="assets/icon-1024.png">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=33">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Trang chủ uTerm">
+      <img src="../assets/icon-256.png" alt="">
+      <span class="wordmark">u<b>Term</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Điều hướng trang">
+      <a href="#terminal">Terminal</a>
+      <a href="#toolbox">Hộp công cụ</a>
+      <a href="#mobile">iPhone</a>
+      <a href="#remote">Điều khiển từ xa</a>
+      <a href="#ai">AI</a>
+      <a href="#features">Tất cả tính năng</a>
+      <a href="#privacy">Quyền riêng tư</a>
+      <a href="#changelog">Nhật ký thay đổi</a>
+      <a href="#faq">Hỏi đáp</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/uozi-tech/uTerm" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển chế độ sáng / tối">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <div class="lang-switch" id="langSwitch" data-i18n="skip">
+        <button class="lang-btn" type="button" aria-label="Language" aria-expanded="false" aria-controls="langMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenu">
+          <li><a href=".././" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">简体中文</a></li>
+          <li><a href="../zh-hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant">繁體中文</a></li>
+          <li><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a></li>
+          <li><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li>
+          <li><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li>
+          <li><a href="../ar/" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li>
+          <li><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li>
+          <li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li>
+          <li><a href="../es/" lang="es" hreflang="es" data-lang="es">Español</a></li>
+          <li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li>
+          <li><a href="../it/" lang="it" hreflang="it" data-lang="it">Italiano</a></li>
+          <li><a href="../ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li>
+          <li><a href="../uk/" lang="uk" hreflang="uk" data-lang="uk">Українська</a></li>
+          <li><a href="../pl/" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li>
+          <li><a href="../nl/" lang="nl" hreflang="nl" data-lang="nl">Nederlands</a></li>
+          <li><a href="../sv/" lang="sv" hreflang="sv" data-lang="sv">Svenska</a></li>
+          <li><a href="../tr/" lang="tr" hreflang="tr" data-lang="tr">Türkçe</a></li>
+          <li><a href="../vi/" lang="vi" hreflang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li>
+        </ul>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#download">Tải xuống</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ========== Hero ========== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <a class="eyebrow" href="#changelog">Mới trong 2.6: Trò chuyện với Claude Code trên Mac ngay từ điện thoại <span class="arrow">→</span></a>
+        <h1>Terminal SSH và bộ công cụ máy chủ<br>cho Mac và iPhone</h1>
+        <p class="lede">Terminal chạy trên lõi Ghostty. Quản lý tệp, chuyển tiếp cổng, khóa, chạy song song trên nhiều máy chủ và trợ lý AI đều nằm trong một ứng dụng, iPhone còn có thể điều khiển cả Mac của bạn. Mã nguồn mở theo giấy phép AGPL-3.0, không cần tài khoản.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/uozi-tech/uTerm/releases/latest">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.37-3.68ZM14.1 6.03c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27Z"/></svg>
+            Tải bản macOS
+          </a>
+          <a class="btn btn-ghost" href="https://apps.apple.com/vn/app/id6772396745">iPhone và iPad</a>
+        </div>
+        <p class="hero-meta">macOS 26+ (chip Apple) · iOS / iPadOS 18+ · AGPL-3.0</p>
+      </div>
+
+      <div class="stage reveal">
+        <img class="shot" src="../assets/shots/workspace-agent-light.webp?v=14" data-shot="workspace-agent" width="1600" height="1000"
+             alt="Cửa sổ không gian làm việc của uTerm: tệp từ xa bên trái, terminal ở giữa, trợ lý AI bên phải">
+        <div class="phone"><img src="../assets/shots/ios-terminal-light.webp?v=14" data-shot="ios-terminal" width="3093" height="2247"
+             alt="Terminal uTerm và thanh bàn phím trên iPhone Duo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 终端 ========== -->
+  <section class="section" id="terminal">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <h2>Terminal</h2>
+          <p class="sub">Terminal được lõi Ghostty vẽ bằng GPU. Cuộn vẫn mượt ngay cả khi đầu ra dồn dập, và các chương trình toàn màn hình như Claude Code, Codex hiển thị y hệt như trong Ghostty.</p>
+          <ul class="points">
+            <li>
+              <div><h3>Thẻ và chia khung</h3><p>Kéo một thẻ để chia màn hình. Bố cục được khôi phục sau khi khởi động lại.</p></div>
+            </li>
+            <li>
+              <div><h3>Terminal không mất khi khởi động lại</h3><p>Terminal cục bộ do một tiến trình riêng nắm giữ. Khi uTerm cập nhật hoặc thoát bất ngờ, các chương trình trong terminal vẫn tiếp tục chạy và vẫn còn nguyên khi bạn mở lại.</p></div>
+            </li>
+            <li>
+              <div><h3>Tự động kết nối lại</h3><p>Trên iPhone, shell của bạn vẫn chạy tiếp trên máy chủ Linux. Khi kết nối lại, uTerm nối lại ngay và bổ sung phần đầu ra bạn đã bỏ lỡ.</p></div>
+            </li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <img class="shot" src="../assets/shots/workspace-split-light.webp?v=14" data-shot="workspace-split" width="1600" height="1000"
+               alt="Terminal chia đôi: một bên là Claude Code, bên kia theo dõi bộ nhớ">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 工具箱 ========== -->
+  <section class="section" id="toolbox">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Tệp, chuyển tiếp, khóa và chạy hàng loạt</h2>
+        <p class="sub">Những công cụ bạn dùng nhiều nhất khi quản lý máy chủ, ngay cạnh terminal.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card c-3 reveal">
+          <div><h3>Cửa sổ SFTP</h3><p>Cửa sổ tệp riêng với nhiều thẻ, kéo thả để tải lên và tải xuống, truyền song song. Mở tệp bằng ứng dụng trên Mac, khi lưu thì thay đổi tự gửi về máy chủ. Cơ sở dữ liệu SQLite có thể mở bằng uTable.</p></div>
+          <div class="crop"><img src="../assets/shots/sftp-window-light.webp?v=14" data-shot="sftp-window" alt="Cửa sổ SFTP: hai thẻ, đang duyệt /etc/nginx"></div>
+        </article>
+        <article class="card c-3 reveal">
+          <div><h3>Xem trước và chỉnh sửa</h3><p>Mở tệp từ xa ngay trong không gian làm việc, có tô sáng cú pháp, xem trước Markdown và hình ảnh. Chỉnh sửa xong, nhấn ⌘S để lưu về máy chủ. Terminal nằm ngay bên dưới, trong cùng cửa sổ.</p></div>
+          <div class="crop"><img src="../assets/shots/workspace-preview-light.webp?v=14" data-shot="workspace-preview" alt="nginx.conf đang mở trong không gian làm việc, terminal ở bên dưới"></div>
+        </article>
+        <article class="card c-3 reveal">
+          <div><h3>Chuyển tiếp cổng</h3><p>Chuyển tiếp cục bộ, từ xa và SOCKS. Quy tắc của mọi máy chủ gom vào một bảng, có thể tự động thiết lập khi uTerm khởi chạy.</p></div>
+          <div class="crop"><img src="../assets/shots/forward-global-light.webp?v=14" data-shot="forward-global" alt="Cửa sổ chuyển tiếp cổng chung"></div>
+        </article>
+        <article class="card c-3 reveal">
+          <div><h3>Chạy song song trên nhiều máy chủ</h3><p>Chạy cùng một lệnh trên các máy chủ bạn chọn cùng lúc, đầu ra của từng máy hiển thị trong khung riêng. Có thể chuyển sang chạy nền. Khi một máy gặp lỗi, hãy giao cho AI tiếp tục xử lý sự cố.</p></div>
+          <div class="crop"><img src="../assets/shots/parallel-shell-light.webp?v=14" data-shot="parallel-shell" alt="Cửa sổ Chạy song song: dung lượng ổ đĩa trên sáu máy chủ"></div>
+        </article>
+        <article class="card c-3 reveal">
+          <div><h3>Máy chủ và nhóm</h3><p>Nhóm máy chủ theo mục đích, ghim những máy hay dùng và tìm kiếm. Kiểm tra kết nối trước khi lưu, nhân bản một máy chủ có sẵn hoặc nhập từ ~/.ssh/config.</p></div>
+          <div class="crop"><img src="../assets/shots/welcome-hosts-light.webp?v=14" data-shot="welcome-hosts" alt="Danh sách máy chủ trong cửa sổ Chào mừng"></div>
+        </article>
+        <article class="card c-3 reveal">
+          <div><h3>Lệnh nhanh</h3><p>Lưu các lệnh hay dùng cùng máy chủ đích. Lịch sử chạy được giữ 30 ngày. Hoặc chỉ cần mô tả việc cần làm và để AI thực hiện.</p></div>
+          <div class="crop"><img src="../assets/shots/welcome-commands-light.webp?v=14" data-shot="welcome-commands" alt="Thư viện Lệnh nhanh trong cửa sổ Chào mừng"></div>
+        </article>
+        <article class="card c-2 reveal">
+          <div><h3>Máy chủ trung gian</h3><p>Truy cập máy chủ trong mạng nội bộ qua máy chủ trung gian: chọn một máy chủ đã lưu trong biểu mẫu máy chủ, rồi terminal, tệp, chuyển tiếp cổng và chạy song song đều đi qua nó.</p></div>
+          <div class="crop"><img src="../assets/shots/host-jump-light.webp?v=14" data-shot="host-jump" width="1080" height="748" loading="lazy" alt="Biểu mẫu sửa máy chủ: đã bật máy chủ trung gian và chọn bastion"></div>
+        </article>
+        <article class="card c-2 reveal">
+          <div><h3>Khóa</h3><p>Tạo hoặc nhập khóa Ed25519, RSA và ECDSA, kể cả khóa riêng có cụm mật khẩu. Khóa được lưu trong Chuỗi khóa và đồng bộ qua Chuỗi khóa iCloud.</p></div>
+          <div class="crop"><img src="../assets/shots/keys-light.webp?v=14" data-shot="keys" alt="Cửa sổ quản lý khóa"></div>
+        </article>
+        <article class="card c-2 reveal">
+          <div><h3>Dấu vân tay máy chủ đã biết</h3><p>uTerm kiểm tra dấu vân tay máy chủ ở lần kết nối đầu tiên và chặn kết nối nếu dấu vân tay thay đổi. Xem và xóa các dấu vân tay đã lưu tại đây.</p></div>
+          <div class="crop"><img src="../assets/shots/known-hosts-light.webp?v=14" data-shot="known-hosts" alt="Danh sách dấu vân tay máy chủ đã biết"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== iPhone 与 iPad ========== -->
+  <section class="section" id="mobile">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>iPhone và iPad</h2>
+        <p class="sub">Terminal, tệp, Lệnh nhanh và trợ lý AI đều dùng được trên iPhone và iPad, máy chủ và khóa đồng bộ qua iCloud. Trên iPhone Duo, khi mở ra hoặc cầm ngang, bố cục chuyển sang giao diện màn hình lớn.</p>
+      </div>
+
+      <!-- 三台设备叠成一组：iPad 在后，Duo 和 iPhone 压在它的两个下角；大小按真实比例（Apple 的营销准则：多台设备一起出现时保持相对大小）。 -->
+      <div class="lineup reveal">
+        <div class="lineup-devices">
+          <figure class="phone ipad">
+            <img src="../assets/shots/ios-ipad-split-light.webp?v=14" data-shot="ios-ipad-split" width="1600" height="1227" loading="lazy" alt="iPad Pro cầm ngang: terminal và tệp từ xa đặt cạnh nhau">
+          </figure>
+          <figure class="phone duo">
+            <img src="../assets/shots/ios-terminal-light.webp?v=14" data-shot="ios-terminal" width="3093" height="2247" loading="lazy" alt="iPhone Duo cầm ngang: Claude Code đang chạy trong terminal">
+          </figure>
+          <figure class="phone iphone">
+            <img src="../assets/shots/ios-iphone-terminal-light.webp?v=14" data-shot="ios-iphone-terminal" width="900" height="1840" loading="lazy" alt="Terminal uTerm và thanh bàn phím trên iPhone 18 Pro">
+          </figure>
+        </div>
+        <p class="lineup-names" data-i18n="skip"><span>iPhone Duo</span><span>iPad Pro</span><span>iPhone 18 Pro</span></p>
+      </div>
+
+      <ul class="points cols reveal">
+        <li>
+          <div><h3>Phiên được giữ trên máy chủ</h3><p>Trên máy chủ Linux, shell của bạn chạy trong một tiến trình duy trì trên chính máy chủ. Chuyển sang ứng dụng khác, đổi mạng, thậm chí ứng dụng bị hệ thống đóng: khi quay lại, uTerm tự kết nối lại và bổ sung phần đầu ra bạn đã bỏ lỡ.</p></div>
+        </li>
+        <li>
+          <div><h3>Thanh bàn phím</h3><p>Có sẵn phím esc, tab, ctrl và phím mũi tên, chèn các lệnh thường dùng như claude và codex, đồng thời gửi ảnh và video từ bảng nháp hoặc thư viện ảnh tới các chương trình AI trên máy chủ.</p></div>
+        </li>
+        <li>
+          <div><h3>Dynamic Island và chạy nền</h3><p>Khi Claude Code chờ xác nhận, hoàn tất hoặc gặp lỗi, trạng thái hiển thị trên Dynamic Island và Màn hình khóa. Chạm và giữ một thẻ rồi chọn “Tiếp tục chạy sau khi rời ứng dụng” để giữ kết nối trong lúc bạn dùng ứng dụng khác.</p></div>
+        </li>
+        <li>
+          <div><h3>Thẻ và chia khung</h3><p>Thẻ terminal và thẻ tệp dùng chung một không gian làm việc, có thể kéo thành hai cột. Bạn cũng có thể tìm kiếm trong nội dung cuộn ngược.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 远程控制 ========== -->
+  <section class="section" id="remote">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Điều khiển Mac từ xa</h2>
+        <p class="sub">Tiếp tục dùng các terminal đang mở trên Mac ngay từ iPhone, hoặc xem và điều khiển màn hình Mac. Một máy Mac khác cũng có thể làm thiết bị điều khiển.</p>
+      </div>
+
+      <div class="phones reveal">
+        <div class="phone"><img src="../assets/shots/ios-remote-desktop-light.webp?v=14" data-shot="ios-remote-desktop" width="3093" height="2247" alt="iPhone Duo cầm ngang: xem màn hình Mac bằng Màn hình từ xa"></div>
+        <div class="phone"><img src="../assets/shots/ios-hosts-light.webp?v=14" data-shot="ios-hosts" width="3093" height="2247" alt="iPhone Duo cầm ngang: “Mac của tôi” trên trang Máy chủ"></div>
+      </div>
+
+      <div class="feature-list reveal">
+        <div><b>Phản chiếu terminal</b><span>Terminal mới mở trên Mac tự động xuất hiện trên điện thoại. Gõ từ bên nào cũng được, hai màn hình khớp nhau đến từng ô, và trạng thái của Claude Code cũng được đồng bộ.</span></div>
+        <div><b>Màn hình từ xa</b><span>Mã hóa video bằng phần cứng, độ trễ thấp, có âm thanh. Chuyển đổi giữa các màn hình và phóng to tới 8×. Với Mac không gắn màn hình, uTerm tạo một màn hình ảo theo kích thước màn hình điện thoại.</span></div>
+        <div><b>Cử chỉ</b><span>Chọn chế độ bàn di chuột hoặc màn hình cảm ứng. Vuốt ba ngón để chuyển màn hình nền hoặc mở Mission Control.</span></div>
+        <div><b>Mở khóa từ xa</b><span>Nhập mật khẩu trên điện thoại để mở khóa Mac hoặc vượt qua hộp thoại xác thực của hệ thống. Mật khẩu chỉ được lưu trên điện thoại và cần Face ID mỗi khi dùng.</span></div>
+        <div><b>Tệp trên Mac</b><span>Duyệt, tải lên và tải xuống tệp trên máy Mac đã ghép đôi mà không cần bật SSH. Bạn cũng có thể chia sẻ một thư mục trên máy mình với máy Mac đang được điều khiển, mặc định ở chế độ chỉ đọc.</span></div>
+        <div><b>Mac điều khiển Mac</b><span>Khi thiết bị điều khiển là một máy Mac khác, màn hình, terminal và chế độ xem một cửa sổ đều hoạt động như thường.</span></div>
+        <div><b>Nhóm thiết bị</b><span>Khi điện thoại, máy tính bảng và Mac cùng tham gia một nhóm thiết bị, bất kỳ thiết bị nào trong nhóm cũng có thể duyệt thiết bị mới. Không cần ghép đôi từng máy một.</span></div>
+        <div><b>Ghép đôi bằng lời mời</b><span>Hiển thị mã QR hoặc liên kết mời trên Mac, rồi quét bằng điện thoại hoặc dán liên kết vào một máy Mac khác. Lời mời có thể kèm cấu hình máy chủ chuyển tiếp, nên vẫn ghép đôi được dù khác Tài khoản Apple hay khác mạng.</span></div>
+        <div><b>Triển khai máy chủ chuyển tiếp</b><span>Bấm “Nhờ AI triển khai” trong Cài đặt, công cụ AI đã cài kỹ năng uTerm sẽ cài máy chủ chuyển tiếp lên một máy chủ đã lưu của bạn, nhập cấu hình và kiểm tra kết nối. Bạn cũng có thể cài bằng một lệnh duy nhất. Khi có phiên bản mới, chỉ cần một lần bấm trong Cài đặt để cập nhật.</span></div>
+        <div><b>Không ngắt kết nối khi cập nhật</b><span>Điều khiển từ xa chạy trong một tiến trình nền riêng, nên các kết nối hiện có vẫn giữ nguyên khi uTerm trên Mac cập nhật hoặc thoát bất ngờ.</span></div>
+      </div>
+
+      <div class="winmode reveal" id="winmode">
+        <div>
+          <span class="tag">Mới trong 2.4</span>
+          <h3>Chế độ cửa sổ</h3>
+          <p class="lead">Chỉ xem một cửa sổ trên Mac. Mac sẽ đổi kích thước cửa sổ đó cho vừa màn hình điện thoại và nội dung tự dàn lại theo. Khi thoát, cửa sổ trở về kích thước ban đầu.</p>
+          <ul class="points">
+            <li>
+              <div><h3>Cỡ chữ</h3><p>“Sắc nét nhất” ánh xạ điểm ảnh của Mac một-một với điện thoại. “Tiêu chuẩn” hiển thị chữ to bằng trên Mac, và bạn còn có thể phóng to thêm.</p></div>
+            </li>
+            <li>
+              <div><h3>Chế độ màn hình cảm ứng</h3><p>Chạm đúng chỗ bạn muốn. Kéo một ngón để cuộn, chạm và giữ rồi kéo để di chuyển đối tượng, chạm hai ngón để nhấp chuột phải.</p></div>
+            </li>
+            <li>
+              <div><h3>Bàn phím & chuột độc lập</h3><p>Thao tác nhập được gửi thẳng tới cửa sổ đó. Con trỏ trên Mac không di chuyển, cửa sổ vẫn dùng được khi bị che, và người ngồi trước Mac vẫn dùng được bàn phím, chuột của mình cùng lúc.</p></div>
+            </li>
+            <li>
+              <div><h3>Luôn ở trên cùng</h3><p>macOS tạm dừng vẽ lại các cửa sổ bị che. Bật tùy chọn này để giữ cửa sổ luôn ở trên cùng trong lúc bạn xem.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="paths reveal">
+        <div class="path"><header>Kết nối LAN trực tiếp</header><p>Trong cùng một mạng, các thiết bị kết nối trực tiếp với độ trễ thấp nhất.</p></div>
+        <div class="path"><header>Kết nối ngang hàng</header><p>Khi khác mạng, uTerm trước tiên thử xuyên NAT (hole punching) để kết nối trực tiếp, không qua bất kỳ máy chủ nào.</p></div>
+        <div class="path"><header>Máy chủ chuyển tiếp tự dựng</header><p>Khi không thể kết nối trực tiếp, lưu lượng đi qua máy chủ chuyển tiếp của riêng bạn, và AI có thể triển khai nó lên một máy chủ đã lưu. Máy chủ chuyển tiếp chỉ chuyển tiếp dữ liệu đã mã hóa và không thể đọc nội dung.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AI ========== -->
+  <section class="section" id="ai">
+    <div class="wrap">
+      <div class="split flip">
+        <div class="reveal">
+          <h2>Trợ lý AI</h2>
+          <p class="sub">Trợ lý chạy lệnh trên máy chủ hiện tại, đọc kết quả rồi quyết định bước tiếp theo. Mỗi lệnh chỉ chạy sau khi được duyệt theo mức an toàn bạn đã đặt.</p>
+          <ul class="points">
+            <li>
+              <div><h3>Mức an toàn</h3><p>Chọn “Xác nhận từng bước”, “Tự động chỉ đọc” hoặc “AI tự duyệt”. Thao tác nhạy cảm và những lệnh không đánh giá được rủi ro luôn cần bạn xác nhận.</p></div>
+            </li>
+            <li>
+              <div><h3>Nhà cung cấp mô hình</h3><p>Dùng API key của riêng bạn để kết nối Anthropic, OpenAI hoặc bất kỳ API tương thích nào, rồi chọn mô hình và mức độ suy luận.</p></div>
+            </li>
+            <li>
+              <div><h3>Cho các công cụ lập trình AI khác</h3><p>Trong Cài đặt, hãy cài kỹ năng uTerm cho Claude Code, Codex, Cursor, CodeBuddy và Antigravity. Khi đó, các công cụ này có thể dùng máy chủ đã lưu của bạn thông qua uTerm để chạy lệnh, truyền tệp và mở đường hầm mà không bao giờ biết mật khẩu.</p></div>
+            </li>
+          </ul>
+          <!-- 在别的 AI 编程工具里用 uTerm 技能：一段对话的文字记录（命令和输出的格式照 utermctl 的真实输出写）。 -->
+          <div class="code chat">
+            <header data-i18n="skip">Claude Code</header>
+            <div class="chat-body">
+              <p class="chat-line chat-user"><span class="pr">&gt;</span> <span class="fl">/uterm</span> Hai máy chủ web còn trống bao nhiêu dung lượng ổ đĩa?</p>
+              <p class="chat-line chat-tool" data-i18n="skip"><span class="pr">⏺</span> Bash(utermctl run-many <span class="nb">-H prod-web-01</span> <span class="nb">-H prod-web-02</span> <span class="nb">--format table</span> <span class="nb">-- df -h /)</span></p>
+<pre data-i18n="skip">  ⎿ ── prod-web-01  exit=0  184ms
+     Filesystem      Size  Used Avail Use% Mounted on
+     /dev/vda1        80G   71G  9.0G  89% /
+     ── prod-web-02  exit=0  201ms
+     Filesystem      Size  Used Avail Use% Mounted on
+     /dev/vda1        80G   32G   48G  40% /</pre>
+              <p class="chat-line chat-reply"><span class="mk">⏺</span> prod-web-01 đã dùng 89%, chỉ còn 9 GB; prod-web-02 đang ở mức 40%. Bạn có muốn tôi kiểm tra xem thứ gì đang chiếm dung lượng trên prod-web-01 không?</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <img class="shot agent" src="../assets/shots/agent-panel-light.webp?v=14" data-shot="agent-panel"
+               alt="Trợ lý AI bên phải không gian làm việc: đã chạy hai lệnh và đưa ra kết luận">
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 全部功能 ========== -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Tất cả tính năng</h2>
+        <p class="sub">Mọi điều uTerm làm được hiện nay, theo từng nhóm.</p>
+      </div>
+      <div class="all-features">
+        <div class="feature-group reveal"><h3>Terminal</h3><ul><li>Lõi Ghostty, vẽ bằng GPU, các chương trình toàn màn hình như Claude Code và Codex hiển thị chính xác</li><li>Thẻ và kéo để chia khung, bố cục được khôi phục sau khi khởi động lại</li><li>Terminal cục bộ và SSH tự kết nối lại sau khi uTerm khởi động lại hoặc cập nhật</li><li>Tìm kiếm trong nội dung cuộn ngược (⌘F)</li><li>Giao thức đồ họa Kitty và màu thật (true color), hiển thị được ảnh cả qua SSH</li><li>Trạng thái Claude / Codex trên thẻ, thông báo khi cần bạn xử lý</li><li>Xác nhận trước khi đóng thẻ còn chương trình đang chạy</li><li>Chuyển Terminal ⇄ Agent chỉ với một lần bấm</li></ul></div>
+        <div class="feature-group reveal"><h3>Tệp</h3><ul><li>Cửa sổ SFTP và thanh bên không gian làm việc, nhiều thẻ</li><li>Kéo thả để tải lên và tải xuống, truyền song song</li><li>Xem trước và sửa trực tiếp, ⌘S để lưu về máy chủ</li><li>Thẻ xem trước: nhấp một lần để xem, nhấp đúp hoặc chỉnh sửa để giữ lại</li><li>Mở bằng ứng dụng trên máy, lưu là tự gửi lại</li><li>Mở cơ sở dữ liệu SQLite bằng uTable</li><li>Hiển thị tiến độ khi xóa thư mục, hủy được bất cứ lúc nào</li></ul></div>
+        <div class="feature-group reveal"><h3>Máy chủ và kết nối</h3><ul><li>Nhóm, ghim, tìm kiếm, thao tác bằng bàn phím</li><li>Kết nối máy chủ mạng nội bộ qua máy chủ trung gian</li><li>Kiểm tra kết nối, nhân bản thành máy chủ mới</li><li>Nhập từ ~/.ssh/config</li><li>Khóa Ed25519 / RSA / ECDSA, lưu trong Chuỗi khóa</li><li>Xác minh dấu vân tay máy chủ đã biết</li><li>Chuyển tiếp cổng -L / -R / SOCKS, có thể tự thiết lập khi khởi chạy</li></ul></div>
+        <div class="feature-group reveal"><h3>AI</h3><ul><li>Agent chạy lệnh, đọc kết quả và đưa ra kết luận</li><li>Ba mức: Xác nhận từng bước / Tự động chỉ đọc / AI tự duyệt</li><li>Khối thực thi: phê duyệt, tiến độ, đầu ra, mã thoát</li><li>Dùng nhà cung cấp mô hình riêng, chọn mô hình và mức độ suy luận</li><li>Lệnh cần tương tác chạy trong cửa sổ terminal mới</li><li>Dừng cuộc trò chuyện bất cứ lúc nào; gửi ngay tin nhắn đang xếp hàng trong lúc AI trả lời</li><li>Lịch sử cuộc trò chuyện, mặc định giữ 180 ngày</li></ul></div>
+        <div class="feature-group reveal"><h3>Dòng lệnh và kỹ năng</h3><ul><li>utermctl: run / run-many / Lệnh nhanh</li><li>Đọc/ghi SFTP, truyền tiếp khi bị gián đoạn, thêm và xóa chuyển tiếp cổng</li><li>Đọc các phiên terminal đang mở và gửi nội dung nhập vào</li><li>Truy cập tệp trên các máy Mac đã ghép đôi</li><li>Cài kỹ năng cho Claude Code, Codex, Cursor, CodeBuddy và Antigravity</li><li>Mặc định tắt, thông tin đăng nhập không bao giờ rời khỏi uTerm</li></ul></div>
+        <div class="feature-group reveal"><h3>Điều khiển từ xa</h3><ul><li>Phản chiếu terminal, Màn hình từ xa có âm thanh</li><li>Chỉ xem một cửa sổ, tự đổi kích thước vừa điện thoại</li><li>Chế độ màn hình cảm ứng / bàn di chuột, cử chỉ ba ngón</li><li>Nhiều màn hình, phóng to 8×, màn hình ảo</li><li>Mở khóa từ xa cho Màn hình khóa và hộp thoại xác thực hệ thống</li><li>Duyệt tệp trên Mac không cần SSH, kèm chia sẻ thư mục</li><li>Nhóm thiết bị, ghép đôi bằng mã QR hoặc liên kết mời</li><li>LAN trực tiếp, xuyên NAT, máy chủ chuyển tiếp tự dựng</li><li>AI triển khai máy chủ chuyển tiếp lên máy chủ đã lưu, cập nhật bằng một lần bấm</li></ul></div>
+        <div class="feature-group reveal"><h3>iPhone và iPad</h3><ul><li>Terminal, tệp, chuyển tiếp, Lệnh nhanh và Agent</li><li>Phiên được giữ trên máy chủ Linux và tự kết nối lại</li><li>Trạng thái trên Dynamic Island và Màn hình khóa, “Tiếp tục chạy sau khi rời ứng dụng”</li><li>Thanh bàn phím: phím thường dùng, cụm lệnh, gửi ảnh và video</li><li>Thẻ terminal và thẻ tệp chung một không gian làm việc, chia hai khung</li><li>Thích ứng với iPhone Duo khi gập, mở ra và cầm ngang</li><li>Máy chủ dùng thử: trải nghiệm terminal và tệp mà không cần máy chủ</li></ul></div>
+        <div class="feature-group reveal"><h3>Đồng bộ và quyền riêng tư</h3><ul><li>Đồng bộ máy chủ, nhóm, khóa và Lệnh nhanh qua iCloud</li><li>Đồng bộ đẩy được mã hóa qua mạng cục bộ</li><li>Tùy chọn được chia sẻ giữa các thiết bị</li><li>Trạng thái đồng bộ iCloud trong Cài đặt</li><li>Khóa ứng dụng bằng Face ID / Touch ID</li><li>Hướng dẫn cấp quyền: giải thích và cấp mọi quyền hệ thống tại một nơi</li><li>Có thể chạy nền sau khi đăng nhập, ẩn khỏi Dock</li><li>Không tài khoản, không thu thập dữ liệu, mã nguồn mở</li><li>Giao diện hỗ trợ 18 ngôn ngữ: 简体中文, English, 繁體中文, 日本語, 한국어, العربية, Deutsch, Français, Español, Português (Brasil), Italiano, Русский, Українська, Polski, Nederlands, Svenska, Türkçe, Tiếng Việt</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 隐私 ========== -->
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Quyền riêng tư</h2>
+        <p class="sub">uTerm không vận hành bất kỳ máy chủ nào để lưu trữ dữ liệu của bạn.</p>
+      </div>
+      <div class="trust">
+        <article class="card reveal">
+          <h3>Không cần tài khoản</h3><p>Cài đặt là dùng được ngay. Không cần đăng ký hay đăng nhập.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Không thu thập dữ liệu</h3><p>Ứng dụng không có phân tích hay theo dõi. Dữ liệu của bạn chỉ nằm trên thiết bị và trong iCloud của bạn.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Chuỗi khóa</h3><p>Mật khẩu và khóa riêng được lưu trong Chuỗi khóa của hệ thống, và bạn có thể bật khóa ứng dụng bằng Face ID hoặc Touch ID.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Mã nguồn mở</h3><p>Mã nguồn của cả ứng dụng lẫn máy chủ chuyển tiếp đều được công bố theo giấy phép AGPL-3.0, bạn có thể tự kiểm tra và triển khai.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 更新日志（scripts/sync-changelog.py 从 CHANGELOG.md 生成） ========== -->
+  <section class="section" id="changelog">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Nhật ký thay đổi</h2>
+        <p class="sub">Bản Mac và bản iPhone / iPad được phát hành riêng, hai phần đầu của số phiên bản luôn giống nhau.</p>
+      </div>
+      <div class="releases">
+        <!-- changelog:start -->
+        <!-- changelog:end -->
+      </div>
+      <p class="center more-link"><a href="https://github.com/uozi-tech/uTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Xem toàn bộ nhật ký thay đổi trên GitHub (tiếng Trung) →</a></p>
+    </div>
+  </section>
+
+  <!-- ========== 下载 ========== -->
+  <section id="download">
+    <div class="wrap">
+      <div class="download reveal">
+        <img src="../assets/icon-1024.png" alt="Biểu tượng uTerm">
+        <h2>Tải xuống</h2>
+        <p class="sub" style="margin-inline:auto">Không cần tài khoản.</p>
+        <div class="platforms">
+          <div class="platform">
+            <h3>macOS</h3>
+            <p>Yêu cầu macOS 26 trở lên trên máy Mac dùng chip Apple. DMG khoảng 22 MB và hỗ trợ cập nhật ngay trong ứng dụng.</p>
+            <a class="btn btn-primary" href="https://github.com/uozi-tech/uTerm/releases/latest">Tải DMG</a>
+          </div>
+          <div class="platform">
+            <h3>iPhone và iPad</h3>
+            <p>Yêu cầu iOS / iPadOS 18 trở lên. Có trên App Store. Dynamic Island và “Tiếp tục chạy sau khi rời ứng dụng” cần phiên bản hệ thống mới hơn. Kết nối máy chủ cần gói đăng ký uTerm Pro; chưa đăng ký thì bạn có thể trải nghiệm trước với máy chủ dùng thử.</p>
+            <a class="btn btn-ghost" href="https://apps.apple.com/vn/app/id6772396745">Tải về trên App Store</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="head reveal"><h2>Hỏi đáp</h2></div>
+      <div class="faq reveal">
+        <details><summary>Cài đặt bản iPhone và iPad như thế nào?</summary><p>Mở <a href="https://apps.apple.com/vn/app/id6772396745" target="_blank" rel="noopener">trang App Store</a> trên iPhone hoặc iPad, hoặc tìm uTerm trong App Store. Muốn dùng bản mới trước khi phát hành, hãy tham gia <a href="https://testflight.apple.com/join/Ep8bfaZT" target="_blank" rel="noopener">bản beta công khai trên TestFlight</a>.</p></details>
+        <details><summary>uTerm có miễn phí không?</summary><p>Bản Mac không cần đăng ký gói. Trên iPhone và iPad, việc kết nối máy chủ, mở tệp từ xa, điều khiển Mac từ xa và chạy lệnh nhanh cần gói đăng ký uTerm Pro, thanh toán theo tháng hoặc theo năm. Gói năm bắt đầu bằng một tuần dùng thử miễn phí, và giá tại khu vực của bạn được hiển thị trong ứng dụng. Xem danh sách máy chủ, thay đổi cài đặt và dùng máy chủ dùng thử thì không cần đăng ký. Trong các bản TestFlight, gói đăng ký đi qua môi trường sandbox của Apple nên bạn không bị trừ tiền thật.</p></details>
+        <details><summary>Khác gì so với các công cụ như Termius?</summary><p>uTerm không cần tài khoản, dữ liệu đồng bộ qua iCloud của chính bạn, không bao giờ đi qua máy chủ bên thứ ba. Đây là ứng dụng gốc cho Mac và iOS, tích hợp trợ lý AI có thể chạy lệnh, và cho phép bạn điều khiển cả terminal lẫn màn hình Mac từ điện thoại.</p></details>
+        <details><summary>Có hỗ trợ Windows hay Linux không?</summary><p>Hiện uTerm chỉ chạy trên macOS (chip Apple) và iOS / iPadOS. Phía máy chủ không có yêu cầu gì: mọi máy chủ đăng nhập được qua SSH đều kết nối được.</p></details>
+        <details><summary>Cần gì để điều khiển Mac từ xa?</summary><p>Cài uTerm trên cả Mac và điện thoại. Ở lần ghép đôi đầu tiên, nhập mã xác minh hiển thị trên điện thoại vào Mac. Trong cùng mạng cục bộ, hai thiết bị kết nối trực tiếp. Khi khác mạng, uTerm thử kết nối ngang hàng trước, nếu không được sẽ đi qua máy chủ chuyển tiếp do bạn tự triển khai: nhờ AI triển khai lên một máy chủ đã lưu ngay trong Cài đặt, hoặc cài bằng một lệnh duy nhất.</p></details>
+        <details><summary>Trợ lý AI gửi dữ liệu của tôi đi đâu?</summary><p>Chỉ tới nhà cung cấp mô hình bạn đã thiết lập, bằng API key của riêng bạn. Nếu chưa thiết lập, không có gì được gửi đi.</p></details>
+        <details><summary>Báo lỗi ở đâu?</summary><p>Hãy gửi tại <a href="https://github.com/uozi-tech/uTerm/issues" target="_blank" rel="noopener">GitHub Issues</a>. Với vấn đề bảo mật, vui lòng báo cáo riêng theo hướng dẫn trong <a href="https://github.com/uozi-tech/uTerm/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../assets/icon-256.png" alt=""><span class="wordmark">u<b>Term</b></span></a>
+    <span>© 2026 Uozi Tech (Shenzhen) Co., Ltd.</span>
+    <a class="beian" data-i18n="skip" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2025466457号-1</a>
+    <nav aria-label="Chân trang">
+      <a href="https://github.com/uozi-tech/uTerm" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/uozi-tech/uTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Nhật ký thay đổi</a>
+      <a href="https://github.com/uozi-tech/uTerm/blob/main/PRIVACY.md" target="_blank" rel="noopener">Chính sách quyền riêng tư</a>
+      <a href="https://github.com/uozi-tech/uTerm/blob/main/TRADEMARK.md" target="_blank" rel="noopener">Tên và biểu tượng</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../main.js?v=32"></script>
+</body>
+</html>

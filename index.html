@@ -19,6 +19,19 @@
   <link rel="alternate" hreflang="zh-Hant" href="https://uterm.uozi.com/zh-hant/">
   <link rel="alternate" hreflang="ja" href="https://uterm.uozi.com/ja/">
   <link rel="alternate" hreflang="ko" href="https://uterm.uozi.com/ko/">
+  <link rel="alternate" hreflang="ar" href="https://uterm.uozi.com/ar/">
+  <link rel="alternate" hreflang="de" href="https://uterm.uozi.com/de/">
+  <link rel="alternate" hreflang="fr" href="https://uterm.uozi.com/fr/">
+  <link rel="alternate" hreflang="es" href="https://uterm.uozi.com/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://uterm.uozi.com/pt-br/">
+  <link rel="alternate" hreflang="it" href="https://uterm.uozi.com/it/">
+  <link rel="alternate" hreflang="ru" href="https://uterm.uozi.com/ru/">
+  <link rel="alternate" hreflang="uk" href="https://uterm.uozi.com/uk/">
+  <link rel="alternate" hreflang="pl" href="https://uterm.uozi.com/pl/">
+  <link rel="alternate" hreflang="nl" href="https://uterm.uozi.com/nl/">
+  <link rel="alternate" hreflang="sv" href="https://uterm.uozi.com/sv/">
+  <link rel="alternate" hreflang="tr" href="https://uterm.uozi.com/tr/">
+  <link rel="alternate" hreflang="vi" href="https://uterm.uozi.com/vi/">
   <link rel="alternate" hreflang="x-default" href="https://uterm.uozi.com/en/">
   <script>
     // 第一次打开中文首页、浏览器又不是简体中文时，跳到对应语言；用户在页脚选过语言就照用户的。
@@ -27,16 +40,17 @@
       var saved = null;
       try { saved = localStorage.getItem("uterm-lang"); } catch (e) {}
       if (saved === "zh") return;
+      var PAGES = ["en", "ja", "ko", "ar", "de", "fr", "es", "it", "ru", "uk", "pl", "nl", "sv", "tr", "vi"];
       var pick = saved;
       if (!pick) {
         var langs = navigator.languages || [navigator.language || ""];
         for (var i = 0; i < langs.length && !pick; i++) {
           var l = String(langs[i]).toLowerCase();
+          var base = l.split("-")[0];
           if (/^zh-(hant|tw|hk|mo)/.test(l)) pick = "zh-hant";
-          else if (/^zh/.test(l)) pick = "zh";
-          else if (/^ja/.test(l)) pick = "ja";
-          else if (/^ko/.test(l)) pick = "ko";
-          else if (/^en/.test(l)) pick = "en";
+          else if (base === "zh") pick = "zh";
+          else if (base === "pt") pick = "pt-br";
+          else if (PAGES.indexOf(base) >= 0) pick = base;
         }
         if (!pick) pick = "en";
       }
@@ -51,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=33">
 </head>
 <body>
 
@@ -91,6 +105,19 @@
           <li><a href="en/" lang="en" hreflang="en" data-lang="en">English</a></li>
           <li><a href="ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li>
           <li><a href="ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li>
+          <li><a href="ar/" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li>
+          <li><a href="de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li>
+          <li><a href="fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li>
+          <li><a href="es/" lang="es" hreflang="es" data-lang="es">Español</a></li>
+          <li><a href="pt-br/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li>
+          <li><a href="it/" lang="it" hreflang="it" data-lang="it">Italiano</a></li>
+          <li><a href="ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li>
+          <li><a href="uk/" lang="uk" hreflang="uk" data-lang="uk">Українська</a></li>
+          <li><a href="pl/" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li>
+          <li><a href="nl/" lang="nl" hreflang="nl" data-lang="nl">Nederlands</a></li>
+          <li><a href="sv/" lang="sv" hreflang="sv" data-lang="sv">Svenska</a></li>
+          <li><a href="tr/" lang="tr" hreflang="tr" data-lang="tr">Türkçe</a></li>
+          <li><a href="vi/" lang="vi" hreflang="vi" data-lang="vi">Tiếng Việt</a></li>
         </ul>
       </div>
       <a class="btn btn-primary btn-sm" href="#download">下载</a>
@@ -112,7 +139,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.37-3.68ZM14.1 6.03c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27Z"/></svg>
             下载 macOS 版
           </a>
-          <a class="btn btn-ghost" href="https://apps.apple.com/app/id6772396745">iPhone 与 iPad 版</a>
+          <a class="btn btn-ghost" href="https://apps.apple.com/cn/app/id6772396745">iPhone 与 iPad 版</a>
         </div>
         <p class="hero-meta">macOS 26+（Apple 芯片）· iOS / iPadOS 18+ · AGPL-3.0</p>
       </div>
@@ -396,6 +423,35 @@
       <div class="releases">
         <!-- changelog:start -->
         <article class="release reveal">
+          <header><span class="plat ios">iPhone 与 iPad</span><b>2.7.0</b><time datetime="2026-12-06">2026-12-06</time></header>
+          <h4>新功能</h4>
+          <ul><li>截图后可以直接粘进控制台输入框：键盘上的「粘贴自截屏」、长按「粘贴」都行，在「文件」里拷贝的文件也一样；附件菜单里多了「从剪贴板粘贴」。</li></ul>
+          <h4>改进</h4>
+          <ul><li>远程控制 Mac 时，回到 App 先接上正在看的那个终端，其余的排队接入，不再几十个一起卡住；App 在后台、系统给的时间用完后不再白白重连。</li></ul>
+          <h4>修复</h4>
+          <ul><li>控制台弹出、收起键盘时记录不再上下抖；弹出键盘后最后几条不再压在键盘下面。</li></ul>
+        </article>
+        <article class="release reveal">
+          <header><span class="plat ios">iPhone 与 iPad</span><b>2.7.0</b><time datetime="2026-12-05">2026-12-05</time></header>
+          <h4>新功能</h4>
+          <ul><li>控制台里自己发的消息可以编辑、撤回：长按气泡即可（Mac 上的 uTerm 也要更新到 2.7.0）。</li><li>Code 视图里置顶的会话在手机与 Mac 之间经 iCloud 同步。</li><li>Claude Code 的账号额度超过一小时没更新时会重新读一次，用量不再一直停在旧数。</li></ul>
+          <h4>性能提升</h4>
+          <ul><li>离开 App 再切回来，界面不再卡住几秒。iPhone Duo 实测：回到前台后主线程 CPU 397–667 → 178–318 ms，最长一次卡顿 510–598 → 170–203 ms；刚离开马上切回来时，也不再等界面跟着转向重排。</li><li>Code 侧栏切换会话更快，不再闪一下「读取中」。</li></ul>
+          <h4>改进</h4>
+          <ul><li>点主机直接进标签页，去掉了「连接中」中间页。</li><li>控制台输入框不再显示「收起键盘」按钮；点输入框时不再先跳一下再跟着键盘上去。</li><li>控制台：自己发的消息改成浅灰底，图片用 uTerm 自己的预览打开。</li></ul>
+          <h4>修复</h4>
+          <ul><li>手动翻过聊天记录之后，弹出键盘或来新消息时仍会跟到最后一条。</li><li>Mac 面板里 Code 那一行不再写一个对不上的「N 个会话正在运行」。</li><li>Claude Code 的账号额度不再往回掉；手机和 Mac 显示的上下文用量不再对不上。</li><li>已经有下划线的链接不再画成双线。</li><li>iCloud 同步出同一台主机的重复记录时，主机列表不再空出一行。</li></ul>
+        </article>
+        <article class="release reveal">
+          <header><span class="plat mac">macOS</span><b>2.7.0</b><time datetime="2026-12-05">2026-12-05</time></header>
+          <h4>新功能</h4>
+          <ul><li>控制台里自己发的消息可以编辑、撤回：鼠标移到消息上，时间旁边就有「编辑」「撤回」。Claude 还没读到的直接改掉或拿掉；已经读过的，会另外告诉 Claude 以新内容为准。</li><li>Code 视图里置顶的会话在 Mac 与手机之间经 iCloud 同步。</li><li>Claude Code 的账号额度超过一小时没更新时，uTerm 会在主机上重新读一次（不调用模型、不耗额度），侧栏的用量不再一直停在旧数。</li><li>命令行新增 <code>hosts add</code>（新建主机）和 <code>keys</code>（列出密钥）；<code>run --sudo</code> 由 uTerm 从钥匙串代输 sudo 密码，按主机单独授权。</li><li>文件侧栏的排序弹窗和右键菜单加上「显示隐藏文件」；目录里只有隐藏文件时会给出提示，不再只剩一行「..」。</li></ul>
+          <h4>改进</h4>
+          <ul><li>App 体积从约 108 MB 减到约 71 MB。</li><li>拖动排序、从 Finder 拖文件进来，松手后不再多等约 300 毫秒才结束拖动；Code 侧栏拖动置顶也是松手立刻生效。</li><li>Code 侧栏切换会话更快，右边不再闪一下「读取中」。</li><li>⌘W 关闭 SSH 标签页时不再等约 1.5 秒检查前台程序。</li><li>命令行 <code>terminal open</code> 把标签页放进已有的终端窗口，不再每次新开窗口。</li><li>终端里 ⌘ 点击的路径找不到时，会到 Claude Code 的 worktree 里找同一个文件。</li><li>主机页在窄窗口下自适应，行尾的时间和分组标签不再挤成竖排。</li><li>控制台：自己发的消息改成浅灰底，图片用 uTerm 自己的预览打开，选项的说明另起一行显示。</li></ul>
+          <h4>修复</h4>
+          <ul><li>已经有下划线的链接，鼠标悬停时不再画成双线。</li><li>Claude Code 的账号额度不再往回掉，「截至」也不再写成已重置周期里的旧时间；手机和 Mac 显示的上下文用量不再对不上。</li><li>从手机点「重新启动」控制台后，Claude 在终端里等确认时，手机又会自动打开终端。</li><li>控制台计划卡片上被标为有争议的项，可以由 Claude 核实后解除，不再只能跳过。</li><li>iCloud 同步出同一台主机的重复记录时，主机列表不再空出一行。</li><li>改窗口标题后，红绿灯不再跑回系统默认位置。</li><li>从 Finder 把文件拖到文件列表的某一行上也能上传。</li><li>会话菜单里「拷贝会话名」的图标显示正确。</li></ul>
+        </article>
+        <article class="release reveal">
           <header><span class="plat mac">macOS</span><b>2.6.2</b><time datetime="2026-12-01">2026-12-01</time></header>
           <h4>修复</h4>
           <ul><li>远程控制这台 Mac 时，系统弹出不需要密码的提示框（比如「无法解锁磁盘」）不再被当成验证框：密码不会打进去，提示框也不会被回车点掉还报「已通过」。</li><li>Antigravity 的额度隔一会儿重新读取，在桌面版或别的终端里用掉的额度也能看到，不再一直停在旧数。</li><li>深色模式下终端、编辑器和预览的底色与四周的面板一致，不再深一档。</li></ul>
@@ -416,33 +472,6 @@
           <h4>修复</h4>
           <ul><li>控制另一台 Mac 的控制台时，发出消息后输入框马上清空，Claude 一直在输出时也不再留着。</li><li>重新启动控制台时，顶栏不再闪出一个「正在启动…」按钮。</li><li>运行中的对话不再被挤到分组第一行。</li><li>Antigravity 派出的子代理对话不再出现在 Code 侧栏里。</li></ul>
         </article>
-        <article class="release reveal">
-          <header><span class="plat ios">iPhone 与 iPad</span><b>2.6.1</b><time datetime="2026-11-30">2026-11-30</time></header>
-          <h4>新功能</h4>
-          <ul><li>界面新增 13 种语言：العربية、Deutsch、Français、Español、Português (Brasil)、Italiano、Русский、Українська、Polski、Nederlands、Svenska、Türkçe、Tiếng Việt，跟随系统里给 uTerm 设的语言。阿拉伯语下整个界面和手势方向从右往左，终端、命令和代码仍从左往右。</li><li>控制台：Claude 能自己压缩上下文，Mac 上的 uTerm 替它在终端里输入 <code>/compact</code>（Mac 也要更新到 2.6.1）。</li></ul>
-          <h4>改进</h4>
-          <ul><li>控制台里的 Claude 要在 Mac 的终端里确认时，自动打开那个终端；Claude 连上聊天后再切回聊天。</li><li>主机页「我的 Mac」的扫码配对按钮在英文、日文、韩文等语言下改用短词。</li><li>Code 侧栏的对话列表滚动更流畅。</li></ul>
-          <h4>修复</h4>
-          <ul><li>控制台发出消息后输入框马上清空；Claude 一直在输出（比如 <code>/compact</code>）时，文字不再留在输入框里、发送键也不再一直灰着。</li><li>运行中的对话不再被挤到分组第一行。</li><li>Antigravity 派出的子代理对话不再出现在 Code 侧栏里。</li></ul>
-        </article>
-        <article class="release reveal">
-          <header><span class="plat mac">macOS</span><b>2.6.0</b><time datetime="2026-11-29">2026-11-29</time></header>
-          <h4>新功能</h4>
-          <ul><li>控制台：Code 标签页里新开一种会话，跟一个常驻的 Claude Code 对话，让它跑工作流；要你决定的事发成卡片，点选项就行，消息有已读回执，附件显示成输入框上方的缩略图。手机上也能用同一个控制台、看它的终端，有新消息会通知。</li><li>终端窗口改成标题栏里一条标签条：SSH 主机、本机终端、配对的 Mac 的终端都能混在一个窗口里，标签里还能再分屏；标签可以拖到别的窗口、并进分屏或拖出来成新窗口，也有切标签的快捷键。</li><li>SFTP 窗口的标签条也移进标题栏。</li><li>Markdown 预览顶上显示文件路径和大纲，点标题直接跳过去。</li></ul>
-          <h4>改进</h4>
-          <ul><li>Code 标签页的对话记录和控制台的文字排版放松：行距、段距、列表间距都加大，长回复读起来不再挤。</li><li>Code 侧栏按最后一条消息的时间排序；别的设备删掉或新开的会话，侧栏露出来时立刻跟上；账号额度明细写出还有多久重置。</li><li>拖动工作区分栏更流畅。</li></ul>
-          <h4>修复</h4>
-          <ul><li>两个终端跑着同一个会话时，各自对得上自己的进程，不再有一边一直显示「新会话」。</li><li>Antigravity 的子代理会话不再显示成「（无标题）」。</li><li>Claude 历史列表底部不再卡在「正在读取…」。</li><li>Markdown 预览里按高度缩小的图片，右边不再露出一大块底色。</li><li>拖主机取消之后，从别的 App 拖进来的文字不再被当成拖主机。</li></ul>
-        </article>
-        <article class="release reveal">
-          <header><span class="plat ios">iPhone 与 iPad</span><b>2.6.0</b><time datetime="2026-11-29">2026-11-29</time></header>
-          <h4>新功能</h4>
-          <ul><li>控制台：在手机上和 Mac 上的 Claude Code 对话，计划卡片可以直接点选项，消息带已读回执；控制台对应的终端也能在手机上打开</li><li>界面字号跟着系统「文字大小」变，辅助功能档下内容跟着长高</li><li>Markdown 预览顶栏显示文件路径和大纲</li><li>远程桌面的读数条显示网络往返延迟</li></ul>
-          <h4>改进</h4>
-          <ul><li>Code 标签页的对话记录与控制台的文字排版放松：行距、段距、列表间距都加大，长回复读起来不再挤</li><li>对话里的网址可以直接点开</li><li>对话顶上标题放不下时独占一行，「正在更新」「上下文」挪到第二行，不再把标题挤成一两个字</li><li>控制台的附件显示成输入框上方的缩略图；上面有待处理的卡片时给出跳转</li><li>配对的 Mac 面板更简洁：延迟显示在列表里、去掉多余的说明</li><li>Code 侧栏按最后一条消息的时间排序，打开时先显示上次的完整列表</li><li>键盘条的按键避开屏幕圆角</li></ul>
-          <h4>修复</h4>
-          <ul><li>Code 标签页侧栏打开时，控制台和终端的右边不再被裁掉一截</li><li>Code 标签页并排时，收起或展开侧栏不再闪</li><li>控制台聊天在弹键盘、发送、转屏后不再停在中间；往上翻时出现「新消息 ↓」</li><li>远程桌面长按空格移动光标更跟手，开着读数时「更多」菜单不再闪</li><li>灵动岛活动时，远程桌面的高度不再被压矮</li><li>扫码配对快速进出时，摄像头不再一直开着</li><li>Duo 展开横握时，侧列的额度圆环和状态栏时间对齐</li></ul>
-        </article>
         <!-- changelog:end -->
       </div>
       <p class="center more-link"><a href="https://github.com/uozi-tech/uTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">查看完整更新日志 →</a></p>
@@ -459,13 +488,13 @@
         <div class="platforms">
           <div class="platform">
             <h3>macOS</h3>
-            <p>需要 macOS 26 或更高版本，Apple 芯片。DMG 约 25 MB，支持 App 内更新。</p>
+            <p>需要 macOS 26 或更高版本，Apple 芯片。DMG 约 22 MB，支持 App 内更新。</p>
             <a class="btn btn-primary" href="https://github.com/uozi-tech/uTerm/releases/latest">下载 DMG</a>
           </div>
           <div class="platform">
             <h3>iPhone 与 iPad</h3>
             <p>需要 iOS / iPadOS 18 或更高版本，在 App Store 下载。灵动岛与「离开后继续运行」需要更新的系统版本。连接主机等功能需要订阅 uTerm Pro，未订阅时可以先用体验主机试用。</p>
-            <a class="btn btn-ghost" href="https://apps.apple.com/app/id6772396745">在 App Store 下载</a>
+            <a class="btn btn-ghost" href="https://apps.apple.com/cn/app/id6772396745">在 App Store 下载</a>
           </div>
         </div>
       </div>
@@ -477,7 +506,7 @@
     <div class="wrap">
       <div class="head reveal"><h2>常见问题</h2></div>
       <div class="faq reveal">
-        <details><summary>iPhone 与 iPad 版怎么安装？</summary><p>在 iPhone 或 iPad 上打开 <a href="https://apps.apple.com/app/id6772396745" target="_blank" rel="noopener">App Store 页面</a> 安装，或在 App Store 里搜索 uTerm。想先用上测试版，可以加入 <a href="https://testflight.apple.com/join/Ep8bfaZT" target="_blank" rel="noopener">TestFlight 公开测试</a>。</p></details>
+        <details><summary>iPhone 与 iPad 版怎么安装？</summary><p>在 iPhone 或 iPad 上打开 <a href="https://apps.apple.com/cn/app/id6772396745" target="_blank" rel="noopener">App Store 页面</a> 安装，或在 App Store 里搜索 uTerm。想先用上测试版，可以加入 <a href="https://testflight.apple.com/join/Ep8bfaZT" target="_blank" rel="noopener">TestFlight 公开测试</a>。</p></details>
         <details><summary>uTerm 收费吗？</summary><p>Mac 版不需要订阅。iPhone 与 iPad 版里，连接主机、打开远程文件、远程控制 Mac 和运行快捷命令需要订阅 uTerm Pro：月付 ¥18，年付 ¥98（首周免费）。查看主机列表、修改设置和使用体验主机不需要订阅。TestFlight 测试版里的订阅走苹果的沙盒环境，不会实际扣费。</p></details>
         <details><summary>和 Termius 这类工具比有什么不同？</summary><p>uTerm 无需账号，数据通过你自己的 iCloud 同步，不经过第三方服务器。它是 Mac 与 iOS 的原生 App，内置可执行命令的 AI 助手，并支持用手机远程控制 Mac 的终端和屏幕。</p></details>
         <details><summary>支持 Windows 或 Linux 吗？</summary><p>目前只支持 macOS（Apple 芯片）和 iOS / iPadOS。服务器端没有要求，支持 SSH 登录的主机都可以连接。</p></details>

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ru" data-base="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>uTerm: SSH-терминал для Mac и iPhone</title>
+  <meta name="description" content="uTerm — SSH-терминал для macOS и iOS / iPadOS со встроенным SFTP, пробросом портов, управлением ключами, параллельным запуском на нескольких хостах и ИИ-помощником. А ещё с iPhone можно управлять своим Mac. Открытый исходный код, регистрация не нужна.">
+  <meta name="theme-color" content="#fbfbfd">
+  <script>
+    // 默认日间；用户切过就记住。放在 head 里，首帧就是对的主题，不闪。
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("uterm-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
+    })();
+  </script>
+  <link rel="alternate" hreflang="zh-Hans" href="https://uterm.uozi.com/">
+  <link rel="alternate" hreflang="en" href="https://uterm.uozi.com/en/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://uterm.uozi.com/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://uterm.uozi.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://uterm.uozi.com/ko/">
+  <link rel="alternate" hreflang="ar" href="https://uterm.uozi.com/ar/">
+  <link rel="alternate" hreflang="de" href="https://uterm.uozi.com/de/">
+  <link rel="alternate" hreflang="fr" href="https://uterm.uozi.com/fr/">
+  <link rel="alternate" hreflang="es" href="https://uterm.uozi.com/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://uterm.uozi.com/pt-br/">
+  <link rel="alternate" hreflang="it" href="https://uterm.uozi.com/it/">
+  <link rel="alternate" hreflang="ru" href="https://uterm.uozi.com/ru/">
+  <link rel="alternate" hreflang="uk" href="https://uterm.uozi.com/uk/">
+  <link rel="alternate" hreflang="pl" href="https://uterm.uozi.com/pl/">
+  <link rel="alternate" hreflang="nl" href="https://uterm.uozi.com/nl/">
+  <link rel="alternate" hreflang="sv" href="https://uterm.uozi.com/sv/">
+  <link rel="alternate" hreflang="tr" href="https://uterm.uozi.com/tr/">
+  <link rel="alternate" hreflang="vi" href="https://uterm.uozi.com/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://uterm.uozi.com/en/">
+  <script>
+    // 第一次打开中文首页、浏览器又不是简体中文时，跳到对应语言；用户在页脚选过语言就照用户的。
+    (function () {
+      if (document.documentElement.lang !== "zh-CN") return;
+      var saved = null;
+      try { saved = localStorage.getItem("uterm-lang"); } catch (e) {}
+      if (saved === "zh") return;
+      var PAGES = ["en", "ja", "ko", "ar", "de", "fr", "es", "it", "ru", "uk", "pl", "nl", "sv", "tr", "vi"];
+      var pick = saved;
+      if (!pick) {
+        var langs = navigator.languages || [navigator.language || ""];
+        for (var i = 0; i < langs.length && !pick; i++) {
+          var l = String(langs[i]).toLowerCase();
+          var base = l.split("-")[0];
+          if (/^zh-(hant|tw|hk|mo)/.test(l)) pick = "zh-hant";
+          else if (base === "zh") pick = "zh";
+          else if (base === "pt") pick = "pt-br";
+          else if (PAGES.indexOf(base) >= 0) pick = base;
+        }
+        if (!pick) pick = "en";
+      }
+      if (pick !== "zh") location.replace(pick + "/" + location.hash);
+    })();
+  </script>
+  <meta property="og:title" content="uTerm: SSH-терминал для Mac и iPhone">
+  <meta property="og:description" content="SSH-терминал, SFTP, проброс портов, параллельный запуск на нескольких хостах, ИИ-помощник и удалённое управление Mac с iPhone.">
+  <meta property="og:image" content="assets/icon-1024.png">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=33">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Главная страница uTerm">
+      <img src="../assets/icon-256.png" alt="">
+      <span class="wordmark">u<b>Term</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Навигация по странице">
+      <a href="#terminal">Терминал</a>
+      <a href="#toolbox">Инструменты</a>
+      <a href="#mobile">iPhone</a>
+      <a href="#remote">Удалённое управление</a>
+      <a href="#ai">AI</a>
+      <a href="#features">Все функции</a>
+      <a href="#privacy">Приватность</a>
+      <a href="#changelog">Изменения</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/uozi-tech/uTerm" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить светлую / тёмную тему">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <div class="lang-switch" id="langSwitch" data-i18n="skip">
+        <button class="lang-btn" type="button" aria-label="Language" aria-expanded="false" aria-controls="langMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenu">
+          <li><a href=".././" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">简体中文</a></li>
+          <li><a href="../zh-hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant">繁體中文</a></li>
+          <li><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a></li>
+          <li><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li>
+          <li><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li>
+          <li><a href="../ar/" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li>
+          <li><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li>
+          <li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li>
+          <li><a href="../es/" lang="es" hreflang="es" data-lang="es">Español</a></li>
+          <li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li>
+          <li><a href="../it/" lang="it" hreflang="it" data-lang="it">Italiano</a></li>
+          <li><a href="../ru/" lang="ru" hreflang="ru" data-lang="ru" aria-current="true">Русский</a></li>
+          <li><a href="../uk/" lang="uk" hreflang="uk" data-lang="uk">Українська</a></li>
+          <li><a href="../pl/" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li>
+          <li><a href="../nl/" lang="nl" hreflang="nl" data-lang="nl">Nederlands</a></li>
+          <li><a href="../sv/" lang="sv" hreflang="sv" data-lang="sv">Svenska</a></li>
+          <li><a href="../tr/" lang="tr" hreflang="tr" data-lang="tr">Türkçe</a></li>
+          <li><a href="../vi/" lang="vi" hreflang="vi" data-lang="vi">Tiếng Việt</a></li>
+        </ul>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#download">Скачать</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ========== Hero ========== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <a class="eyebrow" href="#changelog">Новое в 2.6: общайтесь с Claude Code на Mac прямо с телефона <span class="arrow">→</span></a>
+        <h1>SSH-терминал и серверные инструменты<br>для Mac и iPhone</h1>
+        <p class="lede">Терминал работает на движке Ghostty. Управление файлами, проброс портов, ключи, параллельный запуск на нескольких хостах и ИИ-помощник — всё в одном приложении, а с iPhone можно даже управлять Mac. Открытый код под лицензией AGPL-3.0, аккаунт не нужен.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/uozi-tech/uTerm/releases/latest">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.37-3.68ZM14.1 6.03c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27Z"/></svg>
+            Скачать для macOS
+          </a>
+          <a class="btn btn-ghost" href="https://apps.apple.com/ru/app/id6772396745">iPhone и iPad</a>
+        </div>
+        <p class="hero-meta">macOS 26+ (чип Apple) · iOS / iPadOS 18+ · AGPL-3.0</p>
+      </div>
+
+      <div class="stage reveal">
+        <img class="shot" src="../assets/shots/workspace-agent-light.webp?v=14" data-shot="workspace-agent" width="1600" height="1000"
+             alt="Окно рабочего пространства uTerm: слева удалённые файлы, в центре терминал, справа ИИ-помощник">
+        <div class="phone"><img src="../assets/shots/ios-terminal-light.webp?v=14" data-shot="ios-terminal" width="3093" height="2247"
+             alt="Терминал uTerm и панель клавиатуры на iPhone Duo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 终端 ========== -->
+  <section class="section" id="terminal">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <h2>Терминал</h2>
+          <p class="sub">Терминал отрисовывается на GPU движком Ghostty. Прокрутка остаётся плавной даже при большом объёме вывода, а полноэкранные программы вроде Claude Code и Codex выглядят точно так же, как в Ghostty.</p>
+          <ul class="points">
+            <li>
+              <div><h3>Вкладки и разделение экрана</h3><p>Перетащите вкладку, чтобы разделить экран. Раскладка восстановится после перезапуска.</p></div>
+            </li>
+            <li>
+              <div><h3>Терминалы переживают перезапуск</h3><p>Локальные терминалы удерживает отдельный процесс. Если uTerm обновится или неожиданно закроется, программы в терминалах продолжат работать и будут на месте, когда вы снова откроете приложение.</p></div>
+            </li>
+            <li>
+              <div><h3>Автоматическое переподключение</h3><p>На iPhone shell продолжает работать на Linux-хосте. При переподключении uTerm сразу подхватывает сессию и дополняет пропущенный вывод.</p></div>
+            </li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <img class="shot" src="../assets/shots/workspace-split-light.webp?v=14" data-shot="workspace-split" width="1600" height="1000"
+               alt="Терминал, разделённый надвое: с одной стороны Claude Code, с другой — использование памяти">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 工具箱 ========== -->
+  <section class="section" id="toolbox">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Файлы, проброс портов, ключи и пакетный запуск</h2>
+        <p class="sub">Самые нужные инструменты для работы с серверами — рядом с терминалом.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card c-3 reveal">
+          <div><h3>Окно SFTP</h3><p>Отдельное окно для файлов с вкладками, загрузкой и скачиванием перетаскиванием и параллельной передачей. Открывайте файлы в приложениях на Mac — при сохранении изменения уходят обратно на хост. Базы данных SQLite можно открыть в uTable.</p></div>
+          <div class="crop"><img src="../assets/shots/sftp-window-light.webp?v=14" data-shot="sftp-window" alt="Окно SFTP: две вкладки, просмотр /etc/nginx"></div>
+        </article>
+        <article class="card c-3 reveal">
+          <div><h3>Просмотр и редактирование</h3><p>Открывайте удалённые файлы в рабочем пространстве с подсветкой синтаксиса и предпросмотром Markdown и изображений. Отредактируйте и нажмите ⌘S, чтобы сохранить на хост. Терминал — прямо под ним, в том же окне.</p></div>
+          <div class="crop"><img src="../assets/shots/workspace-preview-light.webp?v=14" data-shot="workspace-preview" alt="nginx.conf открыт в рабочем пространстве, внизу — терминал"></div>
+        </article>
+        <article class="card c-3 reveal">
+          <div><h3>Проброс портов</h3><p>Локальный, удалённый и SOCKS-проброс. Правила для всех хостов собраны в одной панели и могут подниматься автоматически при запуске uTerm.</p></div>
+          <div class="crop"><img src="../assets/shots/forward-global-light.webp?v=14" data-shot="forward-global" alt="Окно глобального проброса портов"></div>
+        </article>
+        <article class="card c-3 reveal">
+          <div><h3>Параллельный запуск на хостах</h3><p>Выполняйте одну команду сразу на выбранных хостах — вывод каждого в отдельной панели. При желании отправьте её в фон. Если на каком-то хосте возникла ошибка, передайте её ИИ для дальнейшей диагностики.</p></div>
+          <div class="crop"><img src="../assets/shots/parallel-shell-light.webp?v=14" data-shot="parallel-shell" alt="Окно параллельного запуска: заполнение дисков на шести хостах"></div>
+        </article>
+        <article class="card c-3 reveal">
+          <div><h3>Хосты и группы</h3><p>Группируйте хосты по назначению, закрепляйте самые нужные и пользуйтесь поиском. Проверьте подключение перед сохранением, дублируйте существующий хост или импортируйте хосты из ~/.ssh/config.</p></div>
+          <div class="crop"><img src="../assets/shots/welcome-hosts-light.webp?v=14" data-shot="welcome-hosts" alt="Список хостов в окне приветствия"></div>
+        </article>
+        <article class="card c-3 reveal">
+          <div><h3>Быстрые команды</h3><p>Сохраняйте часто используемые команды вместе с целевыми хостами. История запусков хранится 30 дней. Или просто опишите задачу — и ИИ выполнит её.</p></div>
+          <div class="crop"><img src="../assets/shots/welcome-commands-light.webp?v=14" data-shot="welcome-commands" alt="Библиотека быстрых команд в окне приветствия"></div>
+        </article>
+        <article class="card c-2 reveal">
+          <div><h3>Джамп-хосты</h3><p>Подключайтесь к хостам во внутренней сети через джамп-хост: выберите один из сохранённых хостов в форме хоста, и терминал, файлы, проброс портов и параллельный запуск пойдут через него.</p></div>
+          <div class="crop"><img src="../assets/shots/host-jump-light.webp?v=14" data-shot="host-jump" width="1080" height="748" loading="lazy" alt="Форма «Изменить хост»: джамп-хост включён, выбран bastion"></div>
+        </article>
+        <article class="card c-2 reveal">
+          <div><h3>Ключи</h3><p>Создавайте или импортируйте ключи Ed25519, RSA и ECDSA, в том числе приватные ключи с парольной фразой. Ключи хранятся в Связке ключей и синхронизируются через Связку ключей iCloud.</p></div>
+          <div class="crop"><img src="../assets/shots/keys-light.webp?v=14" data-shot="keys" alt="Окно управления ключами"></div>
+        </article>
+        <article class="card c-2 reveal">
+          <div><h3>Отпечатки известных хостов</h3><p>uTerm проверяет отпечаток хоста при первом подключении и блокирует подключение, если он изменился. Здесь можно просмотреть и удалить сохранённые отпечатки.</p></div>
+          <div class="crop"><img src="../assets/shots/known-hosts-light.webp?v=14" data-shot="known-hosts" alt="Список отпечатков известных хостов"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== iPhone 与 iPad ========== -->
+  <section class="section" id="mobile">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>iPhone и iPad</h2>
+        <p class="sub">Терминал, файлы, быстрые команды и ИИ-помощник работают и на iPhone и iPad, а хосты и ключи синхронизируются через iCloud. На iPhone Duo в разложенном виде или в горизонтальной ориентации интерфейс переключается на раскладку для большого экрана.</p>
+      </div>
+
+      <!-- 三台设备叠成一组：iPad 在后，Duo 和 iPhone 压在它的两个下角；大小按真实比例（Apple 的营销准则：多台设备一起出现时保持相对大小）。 -->
+      <div class="lineup reveal">
+        <div class="lineup-devices">
+          <figure class="phone ipad">
+            <img src="../assets/shots/ios-ipad-split-light.webp?v=14" data-shot="ios-ipad-split" width="1600" height="1227" loading="lazy" alt="iPad Pro горизонтально: терминал и удалённые файлы рядом">
+          </figure>
+          <figure class="phone duo">
+            <img src="../assets/shots/ios-terminal-light.webp?v=14" data-shot="ios-terminal" width="3093" height="2247" loading="lazy" alt="iPhone Duo горизонтально: в терминале работает Claude Code">
+          </figure>
+          <figure class="phone iphone">
+            <img src="../assets/shots/ios-iphone-terminal-light.webp?v=14" data-shot="ios-iphone-terminal" width="900" height="1840" loading="lazy" alt="Терминал uTerm и панель клавиатуры на iPhone 18 Pro">
+          </figure>
+        </div>
+        <p class="lineup-names" data-i18n="skip"><span>iPhone Duo</span><span>iPad Pro</span><span>iPhone 18 Pro</span></p>
+      </div>
+
+      <ul class="points cols reveal">
+        <li>
+          <div><h3>Сессии остаются на хосте</h3><p>На Linux-хостах shell работает в постоянном процессе на самом хосте. Переключитесь на другое приложение, смените сеть или пусть даже система закроет приложение — когда вы вернётесь, uTerm переподключится и дополнит пропущенный вывод.</p></div>
+        </li>
+        <li>
+          <div><h3>Панель клавиатуры</h3><p>Даёт клавиши esc, tab, ctrl и стрелки, вставляет частые команды вроде claude и codex и отправляет изображения и видео из буфера обмена или медиатеки ИИ-программам на хосте.</p></div>
+        </li>
+        <li>
+          <div><h3>Dynamic Island и работа в фоне</h3><p>Когда Claude Code ждёт подтверждения, завершает работу или сталкивается с ошибкой, статус появляется в Dynamic Island и на экране блокировки. Коснитесь вкладки и удерживайте, затем выберите «Продолжать работу после выхода» — соединение сохранится, пока вы в других приложениях.</p></div>
+        </li>
+        <li>
+          <div><h3>Вкладки и разделение экрана</h3><p>Вкладки терминала и файлов живут в одном рабочем пространстве, и их можно перетащить в две колонки. По буферу прокрутки работает поиск.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 远程控制 ========== -->
+  <section class="section" id="remote">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Удалённое управление Mac</h2>
+        <p class="sub">Продолжайте работу в терминалах, открытых на Mac, прямо с iPhone или просматривайте экран Mac и управляйте им. Управлять можно и с другого Mac.</p>
+      </div>
+
+      <div class="phones reveal">
+        <div class="phone"><img src="../assets/shots/ios-remote-desktop-light.webp?v=14" data-shot="ios-remote-desktop" width="3093" height="2247" alt="iPhone Duo горизонтально: экран Mac в режиме удалённого рабочего стола"></div>
+        <div class="phone"><img src="../assets/shots/ios-hosts-light.webp?v=14" data-shot="ios-hosts" width="3093" height="2247" alt="iPhone Duo горизонтально: «Мои Mac» на странице хостов"></div>
+      </div>
+
+      <div class="feature-list reveal">
+        <div><b>Зеркалирование терминала</b><span>Новые терминалы, открытые на Mac, автоматически появляются на телефоне. Вводите текст с любой стороны — экраны совпадают до символа, а статус Claude Code синхронизируется.</span></div>
+        <div><b>Удалённый рабочий стол</b><span>Аппаратное кодирование, низкая задержка, звук. Переключайте дисплеи и увеличивайте изображение до 8×. Для Mac без подключённого дисплея uTerm создаёт виртуальный дисплей по размеру экрана телефона.</span></div>
+        <div><b>Жесты</b><span>Выберите режим трекпада или сенсорного экрана. Смахните тремя пальцами, чтобы переключить рабочий стол или открыть Mission Control.</span></div>
+        <div><b>Удалённая разблокировка</b><span>Введите пароль на телефоне, чтобы разблокировать Mac или пройти системные окна аутентификации. Пароль хранится только на телефоне, и для его использования нужен Face ID.</span></div>
+        <div><b>Файлы на Mac</b><span>Просматривайте, загружайте и скачивайте файлы на сопряжённом Mac без включения SSH. Можно и открыть доступ к локальной папке для Mac, которым вы управляете, — по умолчанию только для чтения.</span></div>
+        <div><b>С Mac на Mac</b><span>Если управляющим устройством служит другой Mac, экран, терминалы и просмотр отдельного окна работают точно так же.</span></div>
+        <div><b>Группа устройств</b><span>Когда телефон, планшет и Mac состоят в одной группе устройств, любое устройство группы может одобрить новое. Не нужно сопрягать каждое по отдельности.</span></div>
+        <div><b>Сопряжение по приглашению</b><span>Покажите на Mac QR-код или ссылку-приглашение, затем отсканируйте код телефоном или вставьте ссылку на другом Mac. Приглашение может содержать конфигурацию релея, поэтому сопряжение работает с разными аккаунтами Apple и через разные сети.</span></div>
+        <div><b>Развёртывание релея</b><span>Нажмите «Развернуть с помощью AI» в настройках, и ИИ-инструмент с навыком uTerm установит релей на один из ваших сохранённых хостов, импортирует его конфигурацию и проверит соединение. Релей можно установить и одной командой. Когда выйдет новая версия, обновите его в настройках одним кликом.</span></div>
+        <div><b>Без разрыва при обновлении</b><span>Удалённое управление работает в отдельном фоновом процессе, поэтому установленные соединения не обрываются, когда uTerm на Mac обновляется или неожиданно закрывается.</span></div>
+      </div>
+
+      <div class="winmode reveal" id="winmode">
+        <div>
+          <span class="tag">Новое в 2.4</span>
+          <h3>Оконный режим</h3>
+          <p class="lead">Просматривайте только одно окно Mac. Mac подгоняет размер окна под экран телефона, и содержимое перестраивается. При выходе окно возвращается к исходному размеру.</p>
+          <ul class="points">
+            <li>
+              <div><h3>Размер текста</h3><p>«Максимальная чёткость» сопоставляет пиксели Mac с пикселями телефона один к одному. «Стандартный» показывает текст того же размера, что и на Mac, а при желании его можно увеличить.</p></div>
+            </li>
+            <li>
+              <div><h3>Режим сенсорного экрана</h3><p>Касайтесь прямо там, где нужно. Проведите одним пальцем для прокрутки, коснитесь и удерживайте, затем перетащите, чтобы перемещать объекты, и коснитесь двумя пальцами для правого клика.</p></div>
+            </li>
+            <li>
+              <div><h3>Независимые клавиатура и мышь</h3><p>Ввод идёт прямо в это окно. Указатель на Mac не двигается, окно работает даже под другими окнами, а тот, кто сидит за Mac, может одновременно пользоваться своей клавиатурой и мышью.</p></div>
+            </li>
+            <li>
+              <div><h3>Поверх окон</h3><p>macOS приостанавливает отрисовку перекрытых окон. Включите этот параметр, чтобы окно оставалось поверх остальных, пока вы его просматриваете.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="paths reveal">
+        <div class="path"><header>Прямое подключение по LAN</header><p>В одной сети устройства соединяются напрямую — с минимальной задержкой.</p></div>
+        <div class="path"><header>P2P-подключение</header><p>В разных сетях uTerm сначала пробует установить прямое соединение методом hole punching, без сервера посередине.</p></div>
+        <div class="path"><header>Собственный релей</header><p>Если прямое соединение невозможно, трафик идёт через ваш собственный релей, который ИИ может развернуть на одном из сохранённых хостов. Релей лишь пересылает зашифрованные данные и не может прочитать их содержимое.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AI ========== -->
+  <section class="section" id="ai">
+    <div class="wrap">
+      <div class="split flip">
+        <div class="reveal">
+          <h2>ИИ-помощник</h2>
+          <p class="sub">Помощник выполняет команды на текущем хосте, читает результаты и решает, что делать дальше. Каждая команда выполняется только после одобрения на заданном вами уровне безопасности.</p>
+          <ul class="points">
+            <li>
+              <div><h3>Уровни безопасности</h3><p>Выберите «Подтверждать каждый шаг», «Авто (только чтение)» или «Одобряет ИИ». Чувствительные операции и любые команды, риск которых нельзя оценить, всегда требуют вашего подтверждения.</p></div>
+            </li>
+            <li>
+              <div><h3>Провайдеры моделей</h3><p>Подключайте Anthropic, OpenAI или любой совместимый API со своим API-ключом и выбирайте модель и глубину рассуждений.</p></div>
+            </li>
+            <li>
+              <div><h3>Для других ИИ-инструментов разработки</h3><p>В настройках установите навык uTerm для Claude Code, Codex, Cursor, CodeBuddy и Antigravity. Тогда эти инструменты смогут через uTerm пользоваться вашими сохранёнными хостами — выполнять команды, передавать файлы и открывать туннели, — не получая ваших паролей.</p></div>
+            </li>
+          </ul>
+          <!-- 在别的 AI 编程工具里用 uTerm 技能：一段对话的文字记录（命令和输出的格式照 utermctl 的真实输出写）。 -->
+          <div class="code chat">
+            <header data-i18n="skip">Claude Code</header>
+            <div class="chat-body">
+              <p class="chat-line chat-user"><span class="pr">&gt;</span> <span class="fl">/uterm</span> Сколько места осталось на дисках двух web-хостов?</p>
+              <p class="chat-line chat-tool" data-i18n="skip"><span class="pr">⏺</span> Bash(utermctl run-many <span class="nb">-H prod-web-01</span> <span class="nb">-H prod-web-02</span> <span class="nb">--format table</span> <span class="nb">-- df -h /)</span></p>
+<pre data-i18n="skip">  ⎿ ── prod-web-01  exit=0  184ms
+     Filesystem      Size  Used Avail Use% Mounted on
+     /dev/vda1        80G   71G  9.0G  89% /
+     ── prod-web-02  exit=0  201ms
+     Filesystem      Size  Used Avail Use% Mounted on
+     /dev/vda1        80G   32G   48G  40% /</pre>
+              <p class="chat-line chat-reply"><span class="mk">⏺</span> prod-web-01 заполнен на 89%, осталось всего 9 ГБ; на prod-web-02 занято 40%. Проверить, что занимает место на prod-web-01?</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <img class="shot agent" src="../assets/shots/agent-panel-light.webp?v=14" data-shot="agent-panel"
+               alt="ИИ-помощник справа в рабочем пространстве: выполнил две команды и сообщил выводы">
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 全部功能 ========== -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Все функции</h2>
+        <p class="sub">Всё, что uTerm умеет сегодня, по категориям.</p>
+      </div>
+      <div class="all-features">
+        <div class="feature-group reveal"><h3>Терминал</h3><ul><li>Движок Ghostty, отрисовка на GPU, полноэкранные программы вроде Claude Code и Codex отображаются корректно</li><li>Вкладки и разделение перетаскиванием, раскладка восстанавливается после перезапуска</li><li>Локальные и SSH-терминалы автоматически переподключаются после перезапуска или обновления uTerm</li><li>Поиск по буферу прокрутки (⌘F)</li><li>Графический протокол Kitty и True Color — изображения отображаются и через SSH</li><li>Статус Claude / Codex на вкладках и уведомление, когда требуется ваше участие</li><li>Подтверждение перед закрытием вкладки с работающими программами</li><li>Переключение Терминал ⇄ Agent в один клик</li></ul></div>
+        <div class="feature-group reveal"><h3>Файлы</h3><ul><li>Окно SFTP и боковая панель рабочего пространства с вкладками</li><li>Загрузка и скачивание перетаскиванием, параллельная передача</li><li>Просмотр и правка на месте, ⌘S сохраняет на хост</li><li>Вкладки предпросмотра: один клик — предпросмотр, двойной клик или правка — закрепление</li><li>Открытие в локальных приложениях, изменения отправляются при сохранении</li><li>Открытие баз данных SQLite в uTable</li><li>Прогресс при удалении папок, отмена в любой момент</li></ul></div>
+        <div class="feature-group reveal"><h3>Хосты и подключения</h3><ul><li>Группы, закрепление, поиск, управление с клавиатуры</li><li>Подключение к хостам внутренней сети через джамп-хост</li><li>Проверка подключения, дублирование в новый хост</li><li>Импорт из ~/.ssh/config</li><li>Ключи Ed25519 / RSA / ECDSA в Связке ключей</li><li>Проверка отпечатков известных хостов</li><li>Проброс портов -L / -R / SOCKS с автозапуском при старте</li></ul></div>
+        <div class="feature-group reveal"><h3>AI</h3><ul><li>Agent выполняет команды, читает результаты и сообщает выводы</li><li>Три уровня: «Подтверждать каждый шаг» / «Авто (только чтение)» / «Одобряет ИИ»</li><li>Карточки выполнения: одобрение, прогресс, вывод, код выхода</li><li>Свой провайдер моделей, выбор модели и глубины рассуждений</li><li>Интерактивные команды запускаются в новом окне терминала</li><li>Остановка диалога в любой момент; сообщения из очереди можно отправить, не дожидаясь конца ответа</li><li>История диалогов, по умолчанию хранится 180 дней</li></ul></div>
+        <div class="feature-group reveal"><h3>Командная строка и навыки</h3><ul><li>utermctl: run / run-many / быстрые команды</li><li>Чтение и запись по SFTP с докачкой, добавление и удаление пробросов портов</li><li>Чтение открытых терминальных сессий и ввод в них</li><li>Доступ к файлам на сопряжённых Mac</li><li>Установка навыков для Claude Code, Codex, Cursor, CodeBuddy и Antigravity</li><li>Выключено по умолчанию, учётные данные не покидают uTerm</li></ul></div>
+        <div class="feature-group reveal"><h3>Удалённое управление</h3><ul><li>Зеркалирование терминала, удалённый рабочий стол со звуком</li><li>Просмотр одного окна с подгонкой под экран телефона</li><li>Режимы сенсорного экрана и трекпада, жесты тремя пальцами</li><li>Несколько дисплеев, увеличение 8×, виртуальный дисплей</li><li>Удалённая разблокировка экрана блокировки и системных окон аутентификации</li><li>Файлы на Mac без SSH, общий доступ к папкам</li><li>Группа устройств, сопряжение по QR-коду или ссылке-приглашению</li><li>Прямое подключение по LAN, hole punching, собственный релей</li><li>ИИ разворачивает релей на сохранённом хосте, обновление в один клик</li></ul></div>
+        <div class="feature-group reveal"><h3>iPhone и iPad</h3><ul><li>Терминал, файлы, проброс портов, быстрые команды и Agent</li><li>Сессии остаются на Linux-хостах и переподключаются автоматически</li><li>Статус в Dynamic Island и на экране блокировки, «Продолжать работу после выхода»</li><li>Панель клавиатуры: частые клавиши, фразы команд, отправка изображений и видео</li><li>Вкладки терминала и файлов в одном рабочем пространстве, разделение на две панели</li><li>Поддержка iPhone Duo в сложенном и разложенном виде и в горизонтальной ориентации</li><li>Демо-хост: попробуйте терминал и файлы без сервера</li></ul></div>
+        <div class="feature-group reveal"><h3>Синхронизация и конфиденциальность</h3><ul><li>Синхронизация через iCloud: хосты, группы, ключи и быстрые команды</li><li>Зашифрованная push-синхронизация по локальной сети</li><li>Общие настройки на всех ваших устройствах</li><li>Статус синхронизации iCloud в настройках</li><li>Блокировка приложения по Face ID / Touch ID</li><li>Настройка разрешений: все системные разрешения объяснены и выдаются в одном месте</li><li>Может работать в фоне после входа в систему, без значка в Dock</li><li>Без аккаунта, без сбора данных, открытый код</li><li>Интерфейс на 18 языках: 简体中文, English, 繁體中文, 日本語, 한국어, العربية, Deutsch, Français, Español, Português (Brasil), Italiano, Русский, Українська, Polski, Nederlands, Svenska, Türkçe, Tiếng Việt</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 隐私 ========== -->
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Приватность</h2>
+        <p class="sub">У uTerm нет серверов, на которых хранились бы ваши данные.</p>
+      </div>
+      <div class="trust">
+        <article class="card reveal">
+          <h3>Без аккаунта</h3><p>Установите и пользуйтесь. Без регистрации и входа.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Без сбора данных</h3><p>В приложении нет аналитики и трекинга. Ваши данные хранятся только на ваших устройствах и в вашем iCloud.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Связка ключей</h3><p>Пароли и приватные ключи хранятся в системной Связке ключей, а приложение можно защитить блокировкой по Face ID или Touch ID.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Открытый код</h3><p>Исходный код приложения и релея открыт под лицензией AGPL-3.0 — его можно проверить и развернуть самостоятельно.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 更新日志（scripts/sync-changelog.py 从 CHANGELOG.md 生成） ========== -->
+  <section class="section" id="changelog">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Изменения</h2>
+        <p class="sub">Версии для Mac и для iPhone / iPad выходят отдельно, но первые две части номера версии всегда совпадают.</p>
+      </div>
+      <div class="releases">
+        <!-- changelog:start -->
+        <!-- changelog:end -->
+      </div>
+      <p class="center more-link"><a href="https://github.com/uozi-tech/uTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Полный список изменений на GitHub (на китайском) →</a></p>
+    </div>
+  </section>
+
+  <!-- ========== 下载 ========== -->
+  <section id="download">
+    <div class="wrap">
+      <div class="download reveal">
+        <img src="../assets/icon-1024.png" alt="Значок uTerm">
+        <h2>Скачать</h2>
+        <p class="sub" style="margin-inline:auto">Аккаунт не нужен.</p>
+        <div class="platforms">
+          <div class="platform">
+            <h3>macOS</h3>
+            <p>Требуется macOS 26 или новее на Mac с чипом Apple. DMG весит около 22 МБ и поддерживает обновление внутри приложения.</p>
+            <a class="btn btn-primary" href="https://github.com/uozi-tech/uTerm/releases/latest">Скачать DMG</a>
+          </div>
+          <div class="platform">
+            <h3>iPhone и iPad</h3>
+            <p>Требуется iOS / iPadOS 18 или новее. Доступно в App Store. Для Dynamic Island и «Продолжать работу после выхода» нужна более новая версия системы. Для подключения к хостам нужна подписка uTerm Pro; без неё можно попробовать всё на демо-хосте.</p>
+            <a class="btn btn-ghost" href="https://apps.apple.com/ru/app/id6772396745">Загрузить в App Store</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="head reveal"><h2>FAQ</h2></div>
+      <div class="faq reveal">
+        <details><summary>Как установить версию для iPhone и iPad?</summary><p>Откройте <a href="https://apps.apple.com/ru/app/id6772396745" target="_blank" rel="noopener">страницу в App Store</a> на iPhone или iPad или найдите uTerm в App Store. Чтобы опробовать сборки до релиза, присоединяйтесь к <a href="https://testflight.apple.com/join/Ep8bfaZT" target="_blank" rel="noopener">публичному бета-тестированию TestFlight</a>.</p></details>
+        <details><summary>uTerm бесплатный?</summary><p>Версия для Mac не требует подписки. На iPhone и iPad для подключения к хостам, открытия удалённых файлов, удалённого управления Mac и запуска быстрых команд нужна подписка uTerm Pro с помесячной или годовой оплатой. Годовой план начинается с бесплатной пробной недели, а цена для вашего региона указана в приложении. Просматривать список хостов, менять настройки и пользоваться демо-хостом можно без подписки. В сборках TestFlight подписки проходят через песочницу Apple, поэтому реальных списаний нет.</p></details>
+        <details><summary>Чем он отличается от Termius и похожих приложений?</summary><p>uTerm не требует аккаунта, а данные синхронизируются через ваш собственный iCloud, минуя сторонние серверы. Это нативное приложение для Mac и iOS со встроенным ИИ-помощником, который умеет выполнять команды, и с возможностью управлять терминалами и экраном Mac с телефона.</p></details>
+        <details><summary>Есть ли версии для Windows или Linux?</summary><p>Пока uTerm работает только на macOS (чип Apple) и iOS / iPadOS. К серверам требований нет: подойдёт любой хост, на который можно войти по SSH.</p></details>
+        <details><summary>Что нужно для удалённого управления Mac?</summary><p>Установите uTerm и на Mac, и на телефон. При первом сопряжении введите на Mac код подтверждения, показанный на телефоне. В одной локальной сети устройства соединяются напрямую. Между разными сетями uTerm сначала пробует P2P-подключение, а если оно не удаётся, идёт через релей, который вы разворачиваете сами: поручите ИИ развернуть его на одном из сохранённых хостов прямо из настроек или установите его одной командой.</p></details>
+        <details><summary>Куда ИИ-помощник отправляет мои данные?</summary><p>Только настроенному вами провайдеру моделей, с вашим собственным API-ключом. Если провайдер не настроен, ничего никуда не отправляется.</p></details>
+        <details><summary>Куда сообщать о проблемах?</summary><p>Создайте задачу в <a href="https://github.com/uozi-tech/uTerm/issues" target="_blank" rel="noopener">GitHub Issues</a>. О проблемах безопасности сообщайте приватно, как описано в <a href="https://github.com/uozi-tech/uTerm/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../assets/icon-256.png" alt=""><span class="wordmark">u<b>Term</b></span></a>
+    <span>© 2026 Uozi Tech (Shenzhen) Co., Ltd.</span>
+    <a class="beian" data-i18n="skip" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2025466457号-1</a>
+    <nav aria-label="Подвал сайта">
+      <a href="https://github.com/uozi-tech/uTerm" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/uozi-tech/uTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Изменения</a>
+      <a href="https://github.com/uozi-tech/uTerm/blob/main/PRIVACY.md" target="_blank" rel="noopener">Политика конфиденциальности</a>
+      <a href="https://github.com/uozi-tech/uTerm/blob/main/TRADEMARK.md" target="_blank" rel="noopener">Название и значок</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../main.js?v=32"></script>
+</body>
+</html>
