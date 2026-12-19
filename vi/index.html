@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=33">
+  <link rel="stylesheet" href="../styles.css?v=34">
 </head>
 <body>
 
@@ -438,12 +438,14 @@
         <div class="platforms">
           <div class="platform">
             <h3>macOS</h3>
-            <p>Yêu cầu macOS 26 trở lên trên máy Mac dùng chip Apple. DMG khoảng 25 MB và hỗ trợ cập nhật ngay trong ứng dụng.</p>
+            <p>Yêu cầu macOS 26 trở lên trên máy Mac dùng chip Apple. DMG khoảng 28 MB và hỗ trợ cập nhật ngay trong ứng dụng.</p>
             <a class="btn btn-primary" href="https://github.com/uozi-tech/uTerm/releases/latest">Tải DMG</a>
           </div>
           <div class="platform">
             <h3>iPhone và iPad</h3>
-            <p>Yêu cầu iOS / iPadOS 18 trở lên. Có trên App Store. Dynamic Island và “Tiếp tục chạy sau khi rời ứng dụng” cần phiên bản hệ thống mới hơn. Kết nối máy chủ cần gói đăng ký uTerm Pro; chưa đăng ký thì bạn có thể trải nghiệm trước với máy chủ dùng thử.</p>
+            <p>Yêu cầu iOS / iPadOS 18 trở lên. Có trên App Store. Dynamic Island và “Tiếp tục chạy sau khi rời ứng dụng” cần phiên bản hệ thống mới hơn.</p>
+            <h4>14 ngày miễn phí</h4>
+            <p>Dùng miễn phí mọi tính năng trong 14 ngày kể từ lần mở đầu tiên, không cần liên kết phương thức thanh toán, không tự động trừ tiền. Hết 14 ngày, đăng ký gói uTerm Pro để tiếp tục kết nối máy chủ.</p>
             <a class="btn btn-ghost" href="https://apps.apple.com/vn/app/id6772396745">Tải về trên App Store</a>
           </div>
         </div>
@@ -457,7 +459,7 @@
       <div class="head reveal"><h2>Hỏi đáp</h2></div>
       <div class="faq reveal">
         <details><summary>Cài đặt bản iPhone và iPad như thế nào?</summary><p>Mở <a href="https://apps.apple.com/vn/app/id6772396745" target="_blank" rel="noopener">trang App Store</a> trên iPhone hoặc iPad, hoặc tìm uTerm trong App Store. Muốn dùng bản mới trước khi phát hành, hãy tham gia <a href="https://testflight.apple.com/join/Ep8bfaZT" target="_blank" rel="noopener">bản beta công khai trên TestFlight</a>.</p></details>
-        <details><summary>uTerm có miễn phí không?</summary><p>Bản Mac không cần đăng ký gói. Trên iPhone và iPad, việc kết nối máy chủ, mở tệp từ xa, điều khiển Mac từ xa và chạy lệnh nhanh cần gói đăng ký uTerm Pro, thanh toán theo tháng hoặc theo năm. Gói năm bắt đầu bằng một tuần dùng thử miễn phí, và giá tại khu vực của bạn được hiển thị trong ứng dụng. Xem danh sách máy chủ, thay đổi cài đặt và dùng máy chủ dùng thử thì không cần đăng ký. Trong các bản TestFlight, gói đăng ký đi qua môi trường sandbox của Apple nên bạn không bị trừ tiền thật.</p></details>
+        <details><summary>uTerm có miễn phí không?</summary><p>Bản Mac không cần đăng ký gói. Trên iPhone và iPad, bạn được dùng miễn phí mọi tính năng trong 14 ngày kể từ lần mở đầu tiên, không cần liên kết phương thức thanh toán và không bị tự động trừ tiền. Sau thời gian này, việc kết nối máy chủ, mở tệp từ xa, điều khiển Mac từ xa và chạy lệnh nhanh cần gói đăng ký uTerm Pro, thanh toán theo tháng hoặc theo năm; giá tại khu vực của bạn được hiển thị trong ứng dụng. Xem danh sách máy chủ, thay đổi cài đặt và dùng máy chủ dùng thử thì không cần đăng ký. Trong các bản TestFlight, gói đăng ký đi qua môi trường sandbox của Apple nên bạn không bị trừ tiền thật.</p></details>
         <details><summary>Khác gì so với các công cụ như Termius?</summary><p>uTerm không cần tài khoản, dữ liệu đồng bộ qua iCloud của chính bạn, không bao giờ đi qua máy chủ bên thứ ba. Đây là ứng dụng gốc cho Mac và iOS, tích hợp trợ lý AI có thể chạy lệnh, và cho phép bạn điều khiển cả terminal lẫn màn hình Mac từ điện thoại.</p></details>
         <details><summary>Có hỗ trợ Windows hay Linux không?</summary><p>Hiện uTerm chỉ chạy trên macOS (chip Apple) và iOS / iPadOS. Phía máy chủ không có yêu cầu gì: mọi máy chủ đăng nhập được qua SSH đều kết nối được.</p></details>
         <details><summary>Cần gì để điều khiển Mac từ xa?</summary><p>Cài uTerm trên cả Mac và điện thoại. Ở lần ghép đôi đầu tiên, nhập mã xác minh hiển thị trên điện thoại vào Mac. Trong cùng mạng cục bộ, hai thiết bị kết nối trực tiếp. Khi khác mạng, uTerm thử kết nối ngang hàng trước, nếu không được sẽ đi qua máy chủ chuyển tiếp do bạn tự triển khai: nhờ AI triển khai lên một máy chủ đã lưu ngay trong Cài đặt, hoặc cài bằng một lệnh duy nhất.</p></details>

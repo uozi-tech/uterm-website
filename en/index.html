@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=33">
+  <link rel="stylesheet" href="../styles.css?v=34">
 </head>
 <body>
 
@@ -438,12 +438,14 @@
         <div class="platforms">
           <div class="platform">
             <h3>macOS</h3>
-            <p>Requires macOS 26 or later on a Mac with Apple silicon. The DMG is about 25 MB and supports in-app updates.</p>
+            <p>Requires macOS 26 or later on a Mac with Apple silicon. The DMG is about 28 MB and supports in-app updates.</p>
             <a class="btn btn-primary" href="https://github.com/uozi-tech/uTerm/releases/latest">Download DMG</a>
           </div>
           <div class="platform">
             <h3>iPhone and iPad</h3>
-            <p>Requires iOS / iPadOS 18 or later. Available on the App Store. Dynamic Island and “Keep Running After You Leave” require a newer OS version. Connecting to hosts requires a uTerm Pro subscription; without one, you can try things out on the demo host.</p>
+            <p>Requires iOS / iPadOS 18 or later. Available on the App Store. Dynamic Island and “Keep Running After You Leave” require a newer OS version.</p>
+            <h4>14-day free trial</h4>
+            <p>Use every feature free for 14 days from first launch, with no payment method and no automatic charges. After the trial, subscribe to uTerm Pro to keep connecting to hosts.</p>
             <a class="btn btn-ghost" href="https://apps.apple.com/us/app/id6772396745">Download on the App Store</a>
           </div>
         </div>
@@ -457,7 +459,7 @@
       <div class="head reveal"><h2>FAQ</h2></div>
       <div class="faq reveal">
         <details><summary>How do I install the iPhone and iPad version?</summary><p>Open the <a href="https://apps.apple.com/us/app/id6772396745" target="_blank" rel="noopener">App Store page</a> on your iPhone or iPad, or search for uTerm in the App Store. To try builds before they ship, join the <a href="https://testflight.apple.com/join/Ep8bfaZT" target="_blank" rel="noopener">TestFlight public beta</a>.</p></details>
-        <details><summary>Is uTerm free?</summary><p>The Mac version needs no subscription. On iPhone and iPad, connecting to hosts, opening remote files, controlling a Mac remotely, and running quick commands require a uTerm Pro subscription, billed monthly or yearly. The yearly plan starts with a one-week free trial, and the price for your region is shown in the app. Browsing your host list, changing settings, and using the demo host don't require a subscription. In TestFlight builds, subscriptions go through Apple's sandbox, so you aren't actually charged.</p></details>
+        <details><summary>Is uTerm free?</summary><p>The Mac version needs no subscription. On iPhone and iPad, every feature is free for 14 days from first launch, with no payment method and no automatic charges. After the trial, connecting to hosts, opening remote files, controlling a Mac remotely, and running quick commands require a uTerm Pro subscription, billed monthly or yearly; the price for your region is shown in the app. Browsing your host list, changing settings, and using the demo host don't require a subscription. In TestFlight builds, subscriptions go through Apple's sandbox, so you aren't actually charged.</p></details>
         <details><summary>How is it different from tools like Termius?</summary><p>uTerm needs no account, and your data syncs through your own iCloud, never through third-party servers. It's a native app for Mac and iOS with a built-in AI assistant that can run commands, and it lets you control your Mac's terminals and screen from your phone.</p></details>
         <details><summary>Does it support Windows or Linux?</summary><p>For now, uTerm runs only on macOS (Apple silicon) and iOS / iPadOS. There are no server-side requirements: any host you can log in to over SSH will work.</p></details>
         <details><summary>What do I need to control my Mac remotely?</summary><p>Install uTerm on both your Mac and your phone. The first time you pair them, enter the verification code shown on your phone into your Mac. On the same local network they connect directly. Across networks, uTerm first tries a peer-to-peer connection, and if that fails, goes through a relay you deploy yourself: let AI deploy it to one of your saved hosts from Settings, or install it with a single command.</p></details>

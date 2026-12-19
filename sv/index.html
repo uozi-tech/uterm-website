@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=33">
+  <link rel="stylesheet" href="../styles.css?v=34">
 </head>
 <body>
 
@@ -438,12 +438,14 @@
         <div class="platforms">
           <div class="platform">
             <h3>macOS</h3>
-            <p>Kräver macOS 26 eller senare på en Mac med Apple-chip. DMG-filen är cirka 25 MB och stöder uppdateringar i appen.</p>
+            <p>Kräver macOS 26 eller senare på en Mac med Apple-chip. DMG-filen är cirka 28 MB och stöder uppdateringar i appen.</p>
             <a class="btn btn-primary" href="https://github.com/uozi-tech/uTerm/releases/latest">Ladda ner DMG</a>
           </div>
           <div class="platform">
             <h3>iPhone och iPad</h3>
-            <p>Kräver iOS / iPadOS 18 eller senare. Finns i App Store. Dynamic Island och ”Fortsätt köra efter att du lämnat” kräver en nyare systemversion. Anslutning till värdar kräver en uTerm Pro-prenumeration; utan den kan du prova på demovärden.</p>
+            <p>Kräver iOS / iPadOS 18 eller senare. Finns i App Store. Dynamic Island och ”Fortsätt köra efter att du lämnat” kräver en nyare systemversion.</p>
+            <h4>14 dagars gratis provperiod</h4>
+            <p>Alla funktioner är tillgängliga i 14 dagar från att du öppnar appen första gången, utan att du kopplar något betalningssätt och utan automatisk debitering. Därefter kan du fortsätta ansluta till värdar med en prenumeration på uTerm Pro.</p>
             <a class="btn btn-ghost" href="https://apps.apple.com/se/app/id6772396745">Hämta i App Store</a>
           </div>
         </div>
@@ -457,7 +459,7 @@
       <div class="head reveal"><h2>Vanliga frågor</h2></div>
       <div class="faq reveal">
         <details><summary>Hur installerar jag versionen för iPhone och iPad?</summary><p>Öppna <a href="https://apps.apple.com/se/app/id6772396745" target="_blank" rel="noopener">App Store-sidan</a> på din iPhone eller iPad, eller sök efter uTerm i App Store. Vill du prova nya versioner innan de släpps kan du gå med i <a href="https://testflight.apple.com/join/Ep8bfaZT" target="_blank" rel="noopener">den offentliga betan på TestFlight</a>.</p></details>
-        <details><summary>Är uTerm gratis?</summary><p>Mac-versionen kräver ingen prenumeration. På iPhone och iPad krävs en prenumeration på uTerm Pro, med månads- eller årsbetalning, för att ansluta till värdar, öppna fjärrfiler, fjärrstyra en Mac och köra snabbkommandon. Årsplanen börjar med en veckas gratis provperiod, och priset för din region visas i appen. Att bläddra i värdlistan, ändra inställningar och använda demovärden kräver ingen prenumeration. I TestFlight-versioner går prenumerationer via Apples sandlådemiljö, så du debiteras inte på riktigt.</p></details>
+        <details><summary>Är uTerm gratis?</summary><p>Mac-versionen kräver ingen prenumeration. På iPhone och iPad är alla funktioner gratis i 14 dagar från att du öppnar appen första gången, utan att du kopplar något betalningssätt och utan automatisk debitering. Därefter krävs en prenumeration på uTerm Pro, med månads- eller årsbetalning, för att ansluta till värdar, öppna fjärrfiler, fjärrstyra en Mac och köra snabbkommandon. Priset för din region visas i appen. Att bläddra i värdlistan, ändra inställningar och använda demovärden kräver ingen prenumeration. I TestFlight-versioner går prenumerationer via Apples sandlådemiljö, så du debiteras inte på riktigt.</p></details>
         <details><summary>Hur skiljer den sig från verktyg som Termius?</summary><p>uTerm kräver inget konto, och dina data synkroniseras via din egen iCloud, aldrig via tredjepartsservrar. Det är en nativ app för Mac och iOS med en inbyggd AI-assistent som kan köra kommandon, och du kan styra din Macs terminaler och skärm från mobilen.</p></details>
         <details><summary>Stöds Windows eller Linux?</summary><p>Än så länge körs uTerm bara på macOS (Apple-chip) och iOS / iPadOS. På serversidan finns inga krav: alla värdar du kan logga in på via SSH fungerar.</p></details>
         <details><summary>Vad behöver jag för att fjärrstyra min Mac?</summary><p>Installera uTerm på både din Mac och din mobil. Första gången du parkopplar dem anger du verifieringskoden som visas på mobilen på din Mac. I samma lokala nätverk ansluter de direkt. Mellan olika nätverk försöker uTerm först med en peer-to-peer-anslutning, och om det misslyckas går trafiken via ett relä du själv driftsätter: låt AI driftsätta det på en av dina sparade värdar från Inställningar, eller installera det med ett enda kommando.</p></details>

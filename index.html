@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=33">
+  <link rel="stylesheet" href="styles.css?v=34">
 </head>
 <body>
 
@@ -423,6 +423,34 @@
       <div class="releases">
         <!-- changelog:start -->
         <article class="release reveal">
+          <header><span class="plat ios">iPhone 与 iPad</span><b>3.0.0</b><time datetime="2026-12-19">2026-12-19</time></header>
+          <h4>新功能</h4>
+          <ul><li>Code 移到底部标签栏，单独一页。页头菜单切换主机、打开别的主机或关掉当前主机；之前存下的 Code 标签页会出现在这里，会话不会丢。</li><li>锁屏直操：Mac 上装了「锁屏直操」插件后，从手机控制锁着屏的 Mac 不用先输密码。</li><li>窗口模式可以搜索并打开 Mac 上没启动的 App。</li><li>Provider 的目标现在也能打开终端、浏览文件；能直连时自动走直连。</li><li>控制台：Claude 正忙时发的消息可以插进正在做的这一轮，也可以打断它。</li></ul>
+          <h4>改进</h4>
+          <ul><li>触摸屏模式按住先悬停：能看提示、露出按钮、展开子菜单，按住后移动手指才是拖拽。iPad 接鼠标、Apple Pencil 悬停也生效。</li><li>网络较差时，远程桌面里打字和滚动更跟手，断续之后恢复更快；连着中继时回到局域网会自动换回来。</li><li>远程桌面的性能读数重新设计，分简单、完整两种。</li><li>控制 iOS 虚拟机时，主屏幕、锁定、音量等操作收进一个悬浮按钮，画面跟着手机转向。</li><li>Agent 和控制台的聊天可以跨多条消息选字拷贝，很长的对话打开更快。</li><li>Markdown 文件整篇一次打开，代码块有语法高亮，文内标题链接可以跳转。</li><li>Mac 过热导致画面中断时会提示。</li></ul>
+          <h4>修复</h4>
+          <ul><li>Gemini 这类自己做全屏的 App 进全屏后，窗口模式仍能找到它，画面不再卡住。</li><li>控制台聊天不再偶尔整片空白。</li><li>改了系统的「文字大小」后，对话气泡的宽度跟着变。</li><li>你说的话里有行内代码、加粗或链接时，气泡不再多出空白或提前折行。</li></ul>
+          <p class="note">锁屏直操、打开没启动的 App 和 Gemini 全屏的修复，需要 Mac 也更新到 3.0.0。</p>
+        </article>
+        <article class="release reveal">
+          <header><span class="plat mac">macOS</span><b>3.0.0</b><time datetime="2026-12-19">2026-12-19</time></header>
+          <h4>新功能</h4>
+          <ul><li>远程窗口：在「我的 Mac」里点「打开窗口」，另一台 Mac 的窗口会像本机窗口一样打开，各有自己的程序坞图标、菜单栏和声音，可以缩放和全屏。窗口以缩略图排开，能搜索，没启动的 App 也能直接打开。</li><li>雷电直连：两台 Mac 都开启了系统的雷电 RDMA、用雷电线连着时，远程画面不压缩直接传，传文件实测约 7 GB/s。拔线自动换回网络，插回几秒内恢复。</li><li>锁屏直操：在「设置 › 远程控制」装上可选插件后，控制锁着屏的 Mac 不用先输密码；那台 Mac 的屏幕会盖上隐私幕帘，结束后自动锁回去。</li><li>Code 改成独立窗口，每台主机一扇。欢迎窗口工具栏、主机详情、终端窗口右上角和「我的 Mac」里都能打开。原来留在终端窗口里的 Code 标签页会移过去，会话不会丢。</li><li>Provider 的目标现在也能打开终端、浏览文件；能直连时自动走直连。</li><li>控制台：Claude 正忙时发的消息可以插进正在做的这一轮，也可以打断它。</li><li>命令行 <code>utermctl</code>：新增 <code>workspace</code>、<code>offload</code>、<code>shard-test</code>，把编译和测试交给配对的另一台 Mac；也能添加、移除 Provider，并像主机一样使用它的目标。</li></ul>
+          <h4>改进</h4>
+          <ul><li>配对过的设备走局域网、公网或自定义地址都能连，不用再逐台放行。新开启远程控制时，本机终端和远程桌面默认可用；已经开启的保持原来的设置。</li><li>连不上 Mac 时会说明原因和下一步；Mac 过热导致画面中断时也会提示。</li><li>远程桌面全屏时独占整块屏幕，不再露出本机的菜单栏和程序坞。性能读数重新设计，分简单、完整两种，可以拖到任意位置。</li><li>网络较差时，远程桌面里打字和滚动更跟手，断续之后恢复更快。</li><li>Agent 和控制台的聊天可以跨多条消息选字拷贝，很长的对话打开更快。</li><li>Markdown 预览整篇一次打开，代码块有语法高亮，文内标题链接可以跳转；连着表格一起拷贝时，粘进表格软件各归各格。</li><li>控制台的计划卡片可以选「其他」，写下自己的想法。</li><li>用过雷电直连的 Mac 上，uTerm 会在 Claude Code、Gemini、Codex 的全局说明文件里维护一段配对 Mac 的用法，只改自己写的那一段。</li></ul>
+          <h4>修复</h4>
+          <ul><li>Gemini 这类自己做全屏的 App 进全屏后，窗口列表里仍能找到它，画面不再卡住。</li><li>远程桌面的滚动距离和惯性与本机一致，⌘Tab 等系统快捷键能传到对方。</li><li>控制锁屏的 Mac 时，解锁后 1Password 等验证框不再反复弹出。</li><li>远端要用本机终端时，被控的 Mac 上不再弹触控 ID。</li><li>终端查找栏里输入法组字时，按回车能上屏。</li><li>窗口较窄时，文件列表不再盖住右边的详情。</li><li>控制台聊天不再偶尔整片空白。</li><li>Provider 不再列出的目标不再留在列表里。</li></ul>
+        </article>
+        <article class="release reveal">
+          <header><span class="plat ios">iPhone 与 iPad</span><b>2.9.1</b><time datetime="2026-12-15">2026-12-15</time></header>
+          <h4>新功能</h4>
+          <ul><li>首次打开起 14 天免费体验：全部功能可用，不需要先订阅，不自动扣费。</li><li>配对 Mac 有了向导：附近的 Mac、扫描二维码、粘贴链接三种方式任选。</li><li>窗口模式按 App 分组并显示 App 图标，窗口多时可以搜索。图标需要 Mac 上的 uTerm 也更新到新版本。</li></ul>
+          <h4>改进</h4>
+          <ul><li>连不上 Mac 时会说明原因：点离线的 Mac 能看到原因和下一步，终端重连失败时横幅写明原因。</li><li>「我的设备」和「网络诊断」移到主机页「我的 Mac」右上的菜单，窗口模式的选项收进「窗口选项」。</li><li>设置和远程控制里的说明文字大幅精简。</li><li>控制台的计划卡片可以选「其他」，写下自己的想法。</li></ul>
+          <h4>修复</h4>
+          <ul><li>操作触摸屏目标时，划完马上点不再没反应；画面底边让开 Home 条。</li><li>Provider 不再列出的目标不再留在列表里。</li><li>在设置里切换深色、浅色主题，主机页和设置页立刻跟着变。</li></ul>
+        </article>
+        <article class="release reveal">
           <header><span class="plat ios">iPhone 与 iPad</span><b>2.9.0</b><time datetime="2026-12-14">2026-12-14</time></header>
           <h4>新功能</h4>
           <ul><li>新增 Provider，底部多了「Provider」标签。添加一个 Provider 服务后，它列出的 Mac 与 iOS 虚拟机以卡片显示，点开全屏查看和操作。iOS 虚拟机直接触控，可以按主屏幕、锁定、音量键和旋转。打开目标需要订阅。画面与输入经由 Provider 转送，不是端到端加密，只添加你信任的 Provider。</li><li>已配对的 Mac 可以填一个自定义地址直连，比如经 Surge Ponte 或 VPN 可达的地址，地址里可以带端口。</li><li>Code 的会话记录重新排版，改用 Metal 绘制：工具调用改成一句话说明，你说的话显示成靠右的气泡，滚动更稳。</li></ul>
@@ -447,23 +475,6 @@
           <h4>修复</h4>
           <ul><li>从后台切回远程桌面时，不再偶尔一直停在「正在重新连接…」；Mac 迟迟没有回应时会自动断开再连。</li><li>在局域网里从后台切回远程桌面时，不再把还连着的连接当成断开、多重连一次。</li></ul>
         </article>
-        <article class="release reveal">
-          <header><span class="plat mac">macOS</span><b>2.8.3</b><time datetime="2026-12-10">2026-12-10</time></header>
-          <h4>改进</h4>
-          <ul><li>预览图片时默认缩放到适应面板，大图不再只露出一角。可以用触控板捏合、按住 ⌘ 或 Control 滚动、双击或浮动缩放条放大缩小；放大后可以拖动查看，⌘0 看原始尺寸，⌘9 适应窗口。</li></ul>
-          <h4>修复</h4>
-          <ul><li>远程桌面重新连接时，不再偶尔一直停在「正在重新连接…」；Mac 迟迟没有回应时会自动断开再连。</li></ul>
-        </article>
-        <article class="release reveal">
-          <header><span class="plat ios">iPhone 与 iPad</span><b>2.8.2</b><time datetime="2026-12-09">2026-12-09</time></header>
-          <h4>修复</h4>
-          <ul><li>远程控制配对过的 Mac 时，打开 Code 视图不再询问是否部署状态栏转接脚本：那台 Mac 上本来就装着 uTerm。之前点过「不部署」的，也会照常显示账号额度。</li></ul>
-        </article>
-        <article class="release reveal">
-          <header><span class="plat mac">macOS</span><b>2.8.2</b><time datetime="2026-12-09">2026-12-09</time></header>
-          <h4>修复</h4>
-          <ul><li>远程控制配对过的 Mac 时，打开 Code 视图不再询问是否部署状态栏转接脚本：那台 Mac 上本来就装着 uTerm。之前点过「不部署」的，也会照常显示账号额度。</li></ul>
-        </article>
         <!-- changelog:end -->
       </div>
       <p class="center more-link"><a href="https://github.com/uozi-tech/uTerm/blob/main/CHANGELOG.md" target="_blank" rel="noopener">查看完整更新日志 →</a></p>
@@ -480,12 +491,14 @@
         <div class="platforms">
           <div class="platform">
             <h3>macOS</h3>
-            <p>需要 macOS 26 或更高版本，Apple 芯片。DMG 约 25 MB，支持 App 内更新。</p>
+            <p>需要 macOS 26 或更高版本，Apple 芯片。DMG 约 28 MB，支持 App 内更新。</p>
             <a class="btn btn-primary" href="https://github.com/uozi-tech/uTerm/releases/latest">下载 DMG</a>
           </div>
           <div class="platform">
             <h3>iPhone 与 iPad</h3>
-            <p>需要 iOS / iPadOS 18 或更高版本，在 App Store 下载。灵动岛与「离开后继续运行」需要更新的系统版本。连接主机等功能需要订阅 uTerm Pro，未订阅时可以先用体验主机试用。</p>
+            <p>需要 iOS / iPadOS 18 或更高版本，在 App Store 下载。灵动岛与「离开后继续运行」需要更新的系统版本。</p>
+            <h4>14 天免费体验</h4>
+            <p>首次打开起 14 天内全部功能可用，不绑定付款方式，不自动扣费。到期后订阅 uTerm Pro 可继续连接主机。</p>
             <a class="btn btn-ghost" href="https://apps.apple.com/cn/app/id6772396745">在 App Store 下载</a>
           </div>
         </div>
@@ -499,7 +512,7 @@
       <div class="head reveal"><h2>常见问题</h2></div>
       <div class="faq reveal">
         <details><summary>iPhone 与 iPad 版怎么安装？</summary><p>在 iPhone 或 iPad 上打开 <a href="https://apps.apple.com/cn/app/id6772396745" target="_blank" rel="noopener">App Store 页面</a> 安装，或在 App Store 里搜索 uTerm。想先用上测试版，可以加入 <a href="https://testflight.apple.com/join/Ep8bfaZT" target="_blank" rel="noopener">TestFlight 公开测试</a>。</p></details>
-        <details><summary>uTerm 收费吗？</summary><p>Mac 版不需要订阅。iPhone 与 iPad 版里，连接主机、打开远程文件、远程控制 Mac 和运行快捷命令需要订阅 uTerm Pro：月付 ¥18，年付 ¥98（首周免费）。查看主机列表、修改设置和使用体验主机不需要订阅。TestFlight 测试版里的订阅走苹果的沙盒环境，不会实际扣费。</p></details>
+        <details><summary>uTerm 收费吗？</summary><p>Mac 版不需要订阅。iPhone 与 iPad 版首次打开起可免费体验 14 天，全部功能可用，不绑定付款方式，不自动扣费。到期后，连接主机、打开远程文件、远程控制 Mac 和运行快捷命令需要订阅 uTerm Pro：月付 ¥18，年付 ¥98。查看主机列表、修改设置和使用体验主机不需要订阅。TestFlight 测试版里的订阅走苹果的沙盒环境，不会实际扣费。</p></details>
         <details><summary>和 Termius 这类工具比有什么不同？</summary><p>uTerm 无需账号，数据通过你自己的 iCloud 同步，不经过第三方服务器。它是 Mac 与 iOS 的原生 App，内置可执行命令的 AI 助手，并支持用手机远程控制 Mac 的终端和屏幕。</p></details>
         <details><summary>支持 Windows 或 Linux 吗？</summary><p>目前只支持 macOS（Apple 芯片）和 iOS / iPadOS。服务器端没有要求，支持 SSH 登录的主机都可以连接。</p></details>
         <details><summary>远程控制 Mac 需要什么？</summary><p>Mac 和手机都需要安装 uTerm。首次配对时，在 Mac 上输入手机显示的核对码。同一局域网内直接连接；跨网络时先尝试点对点连接，失败时经由自行部署的中继：可在设置里让 AI 把它部署到你已保存的主机上，也可以用一条命令安装。</p></details>

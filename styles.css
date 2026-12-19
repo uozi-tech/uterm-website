@@ -414,6 +414,8 @@ h2 {
 .platform { padding: 22px; border-radius: 12px; background: var(--card); box-shadow: var(--card-shadow); }
 .platform h3 { margin: 0; font-size: 18px; }
 .platform p { margin: 6px 0 16px; color: var(--muted); font-size: 14px; }
+.platform h4 { margin: 0; font-size: 14px; color: var(--text); }
+.platform h4 + p { margin-top: 2px; }
 /* 按钮文字长的语言（英文、日文）在很窄的屏上允许折行，不把卡片撑出屏幕。 */
 .platforms > * { min-width: 0; }
 .platform .btn { width: 100%; height: auto; min-height: 44px; padding-block: 10px; white-space: normal; text-align: center; }
